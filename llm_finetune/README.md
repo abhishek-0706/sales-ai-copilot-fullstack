@@ -1,9 +1,12 @@
 # Fine-tuning an open LLM for the copilot's grounded answers, then serving it with vLLM on a T4
 
-**STATUS: not yet run on a GPU; no accuracy or throughput numbers.** What has run is listed under
-[What was verified locally](#what-was-verified-locally): the dataset build, the scorer (with real numbers for the
-app's own offline generator), the endpoint evaluator against a stub server, and the whole notebook as a CPU smoke test
-with a 0.5B model and a stub server in place of vLLM.
+**STATUS: run once on a GPU, on Kaggle with two Tesla T4s, 29 November 2026 (66.4 minutes end to end); every
+number in [Results from the GPU run](#results-from-the-gpu-run) comes from
+[`results/results_kaggle_t4x2.json`](results/results_kaggle_t4x2.json).** Training, base vs fine-tuned evaluation on
+the frozen test set, GPTQ quantisation and three vLLM serving variants all completed. The fine-tuned model always
+returns valid JSON and abstains correctly far more often than the base model, but it wrongly abstains on 22.6% of
+answerable questions (base: 0%), its fact-accuracy gain over the base model is not significant, and it is one seed on
+templated synthetic data. Earlier checks without a GPU are under [What was verified locally](#what-was-verified-locally).
 
 ## Purpose
 
@@ -22,6 +25,177 @@ NVIDIA NIM, vLLM and Ollama). This folder adds the other half: an open model **t
 3. `eval_endpoint.py` scores any OpenAI-compatible endpoint on the same frozen test set through the app's own
    `OpenAICompatProvider`, either with the frozen prompts or end to end through the unchanged app.
 
+## Results from the GPU run
+
+Kaggle notebook, two Tesla T4 GPUs (driver 580.178.04, CUDA 13.0), 29 November 2026. Training stack: torch
+2.11.0+cu130, transformers 5.22.2, peft 0.21.3, trl 1.17.1, bitsandbytes 0.50.2. Serving: vLLM 0.32.0 (PyPI CUDA 13
+build, torch 2.13.0). Quantisation: llm-compressor 0.12.0.3. Training and the HF evaluations ran on one GPU; only the
+tensor-parallel server used both. Seed 42, one training run, greedy decoding. The results file also holds every test
+row's raw output and scores, the training log and the time of every phase.
+
+First attempt: training finished but the merge failed, because Kaggle's image ships torchao 0.10.0 and peft refuses
+torchao below 0.16.0; `build_notebook.py` now uninstalls torchao (nothing here uses it), and these are the second run's numbers.
+
+### Training
+
+| | |
+|---|---|
+| Data | 501 training and 151 validation examples; the 237 test rows were never trained on |
+| Optimiser steps | 64 (2 epochs, batch 2 x 8 gradient accumulation) |
+| Training time | 1,312.9 s (21.9 min) on one T4, including two validation passes |
+| Peak GPU memory | 3.86 GiB (PyTorch `max_memory_allocated`; not reset after the base-model evaluation, so an upper bound for training) |
+| Training loss | 0.653 at step 4, 0.0021 at step 64; mean over the run 0.0735 |
+| Validation loss | 0.0227 after epoch 1, 0.0159 after epoch 2 (the best checkpoint was the last, step 64) |
+| Validation mean token accuracy | 0.9973 |
+
+The near-zero losses mean the model reproduces the deterministic template targets almost token for token on the
+validation accounts. They say nothing about the test set; the tables below do.
+
+### Quality on the frozen test set (237 rows, 3 accounts never seen in training)
+
+Mean with bootstrap 95% interval (10,000 resamples of rows). Definitions are under
+[Evaluation](#evaluation-the-same-code-locally-in-the-notebook-and-in-eval_endpointpy). The vLLM columns score the
+served model's answers from the concurrency-8 load test with the same code.
+
+| Metric (rows) | Offline generator (app default) | Base (HF) | Fine-tuned (HF) | vLLM fp16 TP=1 | vLLM GPTQ W4A16 TP=1 | vLLM fp16 TP=2 |
+|---|---|---|---|---|---|---|
+| schema valid (237) | 1.000 (1.000, 1.000) | 0.734 (0.675, 0.789) | 1.000 (1.000, 1.000) | 1.000 (1.000, 1.000) | 1.000 (1.000, 1.000) | 1.000 (1.000, 1.000) |
+| behaviour accuracy (237) | 0.679 (0.620, 0.738) | 0.578 (0.515, 0.637) | 0.823 (0.772, 0.869) | 0.823 (0.772, 0.869) | 0.814 (0.764, 0.861) | 0.823 (0.772, 0.869) |
+| answer (fact) accuracy (164 answer rows) | 0.579 (0.506, 0.652) | 0.695 (0.622, 0.762) | 0.732 (0.665, 0.799) | 0.732 (0.665, 0.799) | 0.713 (0.640, 0.781) | 0.732 (0.665, 0.799) |
+| correct abstention (73 abstain rows) | 0.589 (0.480, 0.699) | 0.178 (0.096, 0.260) | 0.932 (0.863, 0.986) | 0.932 (0.863, 0.986) | 0.945 (0.890, 0.986) | 0.932 (0.863, 0.986) |
+| false abstention, lower is better (164 answer rows) | 0.281 (0.213, 0.348) | 0.000 (0.000, 0.000) | 0.226 (0.165, 0.293) | 0.226 (0.165, 0.293) | 0.244 (0.177, 0.311) | 0.226 (0.165, 0.293) |
+| citation hit (164 answer rows) | 0.610 (0.537, 0.683) | 0.689 (0.616, 0.756) | 0.744 (0.677, 0.811) | 0.744 (0.677, 0.811) | 0.713 (0.640, 0.781) | 0.744 (0.677, 0.811) |
+| groundedness proxy (rows with a citation) | 1.000 (1.000, 1.000) | 0.850 (0.806, 0.892) | 1.000 (1.000, 1.000) | 1.000 (1.000, 1.000) | 0.984 (0.961, 1.000) | 1.000 (1.000, 1.000) |
+| ROUGE-L F1, all rows (237) | 0.380 (0.335, 0.426) | 0.304 (0.266, 0.344) | 0.800 (0.753, 0.845) | 0.800 (0.753, 0.845) | 0.793 (0.745, 0.838) | 0.800 (0.753, 0.845) |
+
+- The groundedness proxy is averaged over rows with at least one citation: 148, 161, 132, 132, 128 and 132 rows
+  from left to right. Abstentions cite nothing, so the fine-tuned model has fewer such rows.
+- Citation validity was 1.0 for every system: every cited id was in the supplied evidence and readable by the persona.
+- Correct abstention by reason, base then fine-tuned: role may not read the record 0.250 then 0.938 (16 rows),
+  sensitivity too high 0.000 then 1.000 (6), another territory's account 0.133 then 0.733 (15), no record holds the
+  fact 0.194 then 1.000 (36).
+- Both fp16 vLLM servers returned text identical to the HF fine-tuned model on all 237 rows; GPTQ on 198 of 237.
+
+Held-out wording (119 rows: 84 answer, 35 abstain; a question wording never used in training), the subset the
+[Caveats](#caveats) call the honest headline:
+
+| Metric (rows) | Offline generator | Base (HF) | Fine-tuned (HF; vLLM fp16 identical) | vLLM GPTQ W4A16 |
+|---|---|---|---|---|
+| behaviour accuracy (119) | 0.563 (0.471, 0.656) | 0.538 (0.445, 0.630) | 0.748 (0.664, 0.824) | 0.723 (0.639, 0.807) |
+| answer (fact) accuracy (84) | 0.345 (0.250, 0.452) | 0.631 (0.524, 0.726) | 0.619 (0.512, 0.714) | 0.571 (0.464, 0.679) |
+| correct abstention (35) | 0.514 (0.343, 0.686) | 0.114 (0.029, 0.229) | 0.914 (0.800, 1.000) | 0.943 (0.857, 1.000) |
+| false abstention, lower is better (84) | 0.417 (0.310, 0.524) | 0.000 (0.000, 0.000) | 0.321 (0.226, 0.429) | 0.369 (0.262, 0.476) |
+| citation hit (84) | 0.405 (0.298, 0.512) | 0.619 (0.512, 0.714) | 0.631 (0.524, 0.726) | 0.571 (0.464, 0.679) |
+
+### Fine-tuned minus base (paired bootstrap 95% interval, same rows)
+
+| Metric | Rows | Fine-tuned minus base | Interval excludes 0? | Fine-tuned minus offline generator |
+|---|---|---|---|---|
+| schema valid | 237 | +0.266 (+0.211, +0.325) | yes | 0.000 (0.000, 0.000) |
+| app accepts without retry | 237 | +0.266 (+0.211, +0.325) | yes | 0.000 (0.000, 0.000) |
+| behaviour accuracy | 237 | +0.245 (+0.169, +0.325) | yes | +0.144 (+0.068, +0.219) |
+| answer (fact) accuracy | 164 | +0.037 (-0.043, +0.116) | **no** | +0.152 (+0.067, +0.232) |
+| correct abstention | 73 | +0.753 (+0.658, +0.849) | yes | +0.343 (+0.206, +0.466) |
+| false abstention (higher is worse) | 164 | +0.226 (+0.165, +0.293) | yes, **worse** | -0.055 (-0.146, +0.031) |
+| hidden fact in output | 37 | -0.027 (-0.081, 0.000) | no | -0.027 (-0.081, 0.000) |
+| citation hit | 164 | +0.055 (-0.031, +0.140) | **no** | +0.134 (+0.049, +0.220) |
+| ROUGE-L F1, answer rows | 164 | +0.332 (+0.273, +0.391) | yes | +0.458 (+0.395, +0.518) |
+| ROUGE-L F1, all rows | 237 | +0.496 (+0.442, +0.551) | yes | +0.420 (+0.363, +0.478) |
+
+The results file has no paired comparison for the held-out-wording subset; there the fine-tuned model's fact accuracy
+(0.619) is not above the base model's (0.631).
+
+### Serving with vLLM 0.32.0 on the T4s
+
+Every server: `--dtype half`, `--max-model-len 4096`, `--max-num-seqs 16`, a fixed 4 GiB KV cache per GPU, Triton
+attention backend; requests streamed at temperature 0 with up to 320 new tokens, as the app's provider sends them.
+
+| Variant | Model weights, GiB per GPU | KV cache, tokens | Peak GPU memory, MiB (nvidia-smi) | Start-up, s | Quality vs HF fine-tuned (paired, 237 rows) |
+|---|---|---|---|---|---|
+| fp16, TP=1 | 2.98 | 149,792 | 8,149 | 138.1 | identical output on all rows; every difference 0.000 |
+| GPTQ W4A16 (llm-compressor, Marlin kernel), TP=1 | 1.12 | 149,792 | 6,273 | 105.0 | see below |
+| fp16, TP=2 | 1.5 | 299,584 | 6,413 and 6,177 | 111.0 | identical output on all rows; every difference 0.000 |
+
+GPTQ: the model on disk went from 3.099 GB (fp16, merged) to 1.154 GB; calibration took 712.7 s on 128 training
+prompts. Against the HF fine-tuned model it scored behaviour -0.008 (-0.034, +0.013), fact accuracy -0.018 (-0.049,
++0.012), correct abstention +0.014 (0.000, +0.041), false abstention +0.018 (-0.012, +0.049), citation hit -0.031
+(-0.061, 0.000), ROUGE-L all rows -0.008 (-0.028, +0.012). No interval excludes 0, though two touch it, and the
+lower bounds reach -0.034 to -0.061, so a loss of that size cannot be ruled out with 237 rows.
+
+| Variant | Concurrency (requests) | Requests/s | Output tokens/s | Latency p50 / p95, s | TTFT p50, s | Decode tokens/s per request, p50 | Errors |
+|---|---|---|---|---|---|---|---|
+| fp16, TP=1 | 1 (32) | 0.817 | 45.8 | 1.411 / 1.729 | 0.292 | 58.6 | 0 |
+| fp16, TP=1 | 8 (237) | 2.748 | 133.9 | 2.453 / 5.187 | 0.335 | 18.2 | 0 |
+| fp16, TP=1 | 16 (237) | 2.896 | 141.1 | 5.702 / 9.461 | 0.611 | 9.7 | 0 |
+| GPTQ W4A16, TP=1 | 1 (32) | 1.376 | 77.7 | 0.831 / 1.003 | 0.285 | 114.0 | 0 |
+| GPTQ W4A16, TP=1 | 8 (237) | 3.17 | 151.0 | 2.186 / 5.023 | 0.334 | 20.6 | 0 |
+| GPTQ W4A16, TP=1 | 16 (237) | 3.04 | 144.4 | 5.331 / 9.023 | 0.611 | 10.1 | 0 |
+| fp16, TP=2 | 1 (32) | 1.449 | 81.1 | 0.754 / 0.938 | 0.179 | 102.6 | 0 |
+| fp16, TP=2 | 8 (237) | 4.536 | 221.1 | 1.487 / 3.090 | 0.222 | 31.1 | 0 |
+| fp16, TP=2 | 16 (237), **warm prefix cache, not comparable** | 14.518 | 707.6 | 1.200 / 1.759 | 0.079 | 47.5 | 0 |
+
+- **GPTQ helps a single stream most.** At concurrency 1 it gave 77.7 against 45.8 output tokens/s (p50 latency 0.831
+  against 1.411 s); at 8 the gain was small (151.0 against 133.9) and at 16 it was gone (144.4 against 141.1). That
+  fits single-stream decoding being limited by reading the weights (1.12 against 2.98 GiB) and batched work by
+  compute; it was not profiled.
+- **Tensor parallel 2 was faster than one GPU** at concurrency 1 (81.1 against 45.8 tokens/s) and 8 (221.1 against
+  133.9), the opposite of what was expected for a 1.5B model over PCIe: each GPU reads half the weights (1.5 GiB),
+  which outweighed the all-reduce here. It occupies two GPUs, though: 221.1 / 2 per GPU is less than the 133.9 of one
+  TP=1 GPU, so two independent TP=1 replicas might serve more in total. That was not measured.
+- **T4 limits seen in the server logs**: vLLM fell back from the FlashInfer top-p/top-k sampler ("unsupported compute
+  capability 7.5"; these requests are greedy, so this should not matter), and the TP=2 server could not use the
+  SymmMem communicator ("Device capability 7.5 not supported") or FlashInfer all-reduce ("not supported for
+  world_size=2"); custom all-reduce was disabled by the notebook. Attention ran on Triton (FlashAttention needs sm80).
+
+#### Why fp16 TP=2 at concurrency 16 shows 707.6 tokens/s
+
+That row is 3.2 times the same server's 221.1 at concurrency 8, while TP=1 and GPTQ gained nothing from 8 to 16. The
+likely cause is vLLM's prefix cache serving repeated prompts, not tensor parallelism:
+
+- **The benchmark repeats the same requests.** `bench_variant` in `build_notebook.py` sends 8 warm-up prompts, then
+  `TEST[:32]` at concurrency 1, then all 237 test prompts at concurrency 8 and the same 237 again, in the same order,
+  at concurrency 16 (`rows = TEST[:C1_REQUESTS] if c == 1 else TEST`), at temperature 0 on one server process.
+- **Prefix caching was on.** The server command does not pass `--no-enable-prefix-caching`, and in vLLM 0.32.0 it
+  defaults to on for decoder models (`CacheConfig.enable_prefix_caching = True`; `EngineArgs` sets it from
+  `is_prefix_caching_supported`). Finished requests' blocks stay cached until evicted, least recently used first.
+- **Only the TP=2 cache could hold the whole test set.** The 237 prompts total about 246,000 tokens (237 x 1,039.6
+  mean prompt tokens). With the same 4 GiB per GPU, the KV cache holds 149,792 tokens on one GPU but 299,584 with
+  TP=2, where each GPU stores half of every token's KV. So every prompt from the concurrency-8 pass was still cached
+  when the concurrency-16 pass resent it, and almost all prefill was skipped. With 149,792 tokens, a replay in the
+  same order evicts each prompt before it comes round again, so TP=1 and GPTQ recomputed prefill at 16 as at 8.
+- **The measurements fit.** At TP=2, TTFT p50 fell from 0.222 s at concurrency 8 to 0.079 s at 16, below the 0.179 s
+  of concurrency 1, where nothing queues. Per-request decode speed rose from 31.1 to 47.5 tokens/s as concurrency
+  doubled, while it roughly halved for TP=1 (18.2 to 9.7) and GPTQ (20.6 to 10.1). Output length was unchanged (mean
+  48.7 tokens at 8 and at 16).
+- **Not confirmed directly.** vLLM prints its prefix-cache hit rate in the server log, but those logs stayed on the
+  Kaggle machine (the results file keeps a parsed summary), and the client did not record cached-token counts.
+
+So 707.6 tokens/s is a warm-cache figure for prompts the server had just seen, not TP=2 throughput at concurrency 16;
+compare variants at concurrency 1 and 8, where all three started from the same cache state (the warm-up prompts and
+then the first 32 test prompts). A fair rerun would turn prefix caching off for the load tests, restart the server
+before each load, or send different prompts per load.
+
+### Trade-offs and caveats from this run
+
+- **False abstention rose from 0.000 to 0.226** (37 of 164 answerable questions; paired +0.226, +0.165 to +0.293). The
+  base model's main failure was answering when it should abstain (correct abstention 0.178); the fine-tuned model
+  traded most of that for a smaller failure in the other direction. The false abstentions are concentrated in
+  held-out wordings (27 of the 37: 0.321 against 0.125 on seen wordings) and in account-record questions: tier 9 of
+  9, owner 7 of 9, city 5 of 9, next meeting 4 of 9. The training set has 21 answer rows and no abstentions for each
+  of tier, owner and city, so this is not label imbalance in those intents; the cause was not investigated. In the
+  app a false abstention reveals nothing it should not, but it fails the seller.
+- **The fact-accuracy and citation-hit gains over the base model are not significant**: +0.037 (-0.043, +0.116) and
+  +0.055 (-0.031, +0.140) both cross 0. What is significant is format and abstention: valid JSON +0.266, correct
+  abstention +0.753, behaviour +0.245. Against the app's current offline generator, fact accuracy is +0.152 (+0.067,
+  +0.232) and citation hit +0.134 (+0.049, +0.220).
+- **ROUGE-L gains mostly measure the template house style** the model was trained on (see [Caveats](#caveats)).
+- **One seed, one training run**, greedy decoding; no variance across runs is known.
+- **Templated synthetic data**: 12 fictional accounts, template questions and template answers.
+- **T4 only**: fp16 (no bf16), Triton attention, no FlashInfer sampler, no SymmMem or FlashInfer all-reduce, PCIe
+  between the two GPUs. The serving numbers show the method and the trade-offs on cheap hardware, not what Ampere or
+  Hopper GPUs would do.
+- **The fp16 TP=2 concurrency-16 row is a warm prefix-cache artefact** (above).
+
 ## Files
 
 | Path | What it is |
@@ -35,7 +209,7 @@ NVIDIA NIM, vLLM and Ollama). This folder adds the other half: an open model **t
 | `sales_llm_qlora_vllm.ipynb` | the self-contained notebook to upload to Kaggle or Colab |
 | `eval_endpoint.py` | scores an OpenAI-compatible endpoint with the app's provider (`--mode direct` or `--mode app`) |
 | `stub_server.py` | a standard-library stand-in for an OpenAI-compatible server that replays canned answers; used by the tests and the smoke run, never to report a number |
-| `results/` | put the notebook's `results.json` here (and `eval_endpoint.py` writes here) |
+| `results/results_kaggle_t4x2.json` | the GPU run's `results.json`, unchanged: environment, configuration, training log, all metrics with intervals, vLLM server summaries and load tests, phase times, every test row's output and scores (`eval_endpoint.py` also writes to `results/`) |
 | `.venv-smoke/`, `_smoke_out/` | local CPU smoke-test venv and its outputs (gitignored) |
 
 Tests: `backend/tests/test_llm_finetune_dataset.py` (run with the backend suite) checks the frozen hash, the row
@@ -189,7 +363,8 @@ lowest validation loss kept, seed 42, greedy decoding for evaluation. Two things
   need 0.20). If GPTQ fails, the notebook serves vLLM's online FP8 (`--quantization fp8_per_tensor`; plain
   `--quantization fp8` no longer quantizes online in 0.32.0) and records which variant ran.
 - **Tensor parallel 2 vs 1** when two GPUs are present (Kaggle T4 x2, PCIe, custom all-reduce disabled). For a 1.5B
-  model, splitting across two PCIe GPUs is expected to cost more in communication than it gains; the run measures it.
+  model, splitting across two PCIe GPUs was expected to cost more in communication than it gains; the run showed the
+  opposite at concurrency 1 and 8 (see [Results](#results-from-the-gpu-run)).
 - **What is measured** per variant, with the frozen test prompts sent like the app's `openai_compat` provider sends
   them (streaming, temperature 0, up to 320 new tokens): startup time, model weights memory and KV-cache capacity
   (from vLLM's log), output tokens/s and requests/s, latency p50/p95, time to first token p50/p95 and per-request
@@ -230,6 +405,10 @@ lowest validation loss kept, seed 42, greedy decoding for evaluation. Two things
 | Per vLLM variant: start-up (compile, CUDA graphs) and load tests | 5 to 8 min each, 3 variants | |
 | llm-compressor virtualenv and GPTQ calibration | 6 to 12 min | |
 | **Total** | **about 1.5 to 2 hours** | the notebook stores the real time of every phase in `results.json` (`seconds`) |
+
+Measured on Kaggle (two T4s, 29 November 2026): base model on the test set 470.7 s, QLoRA training 1,312.9 s, merge and
+save 8.5 s, fine-tuned model on the test set 170.9 s, vLLM virtualenv 256.7 s, llm-compressor virtualenv 43.3 s, GPTQ
+calibration 712.7 s, vLLM start-up 105.0 to 138.1 s per variant; 3,982.5 s (66.4 minutes) in total.
 
 If training stops with a non-finite loss (fp16 overflow), lower `LEARNING_RATE` to 1e-4 in the first code cell, or
 set `QLORA = False` (LoRA on an fp16 base, more memory), and run all again.
@@ -319,12 +498,15 @@ All on a Windows laptop without a GPU, 27 and 28 November 2026.
   on sm75, the compressed-tensors W4A16 minimum capability, that `--quantization fp8` no longer quantizes online, and
   that bitsandbytes is no longer an in-tree method. The wheel and index URLs were checked to exist.
 
-**Not verified:** anything that needs a GPU (fp16 autocast and loss scaling, T4 memory and speed, the 1.5B model, a
-full 2-epoch run), both vLLM virtualenv installs (uv, the CUDA 13 and CUDA 12.9 routes), every vLLM server start, the
-GPTQ calibration with llm-compressor, the FP8 fallback, tensor parallel, nvidia-smi memory sampling, the tunnel cell,
-the Kaggle and Colab images (their preinstalled torch and how pip resolves the pins against them; locally the pins
-were already installed, so the install branch did not run), the Kaggle and Colab UI steps, and every accuracy and
-throughput result.
+**Verified later by the Kaggle GPU run** ([Results](#results-from-the-gpu-run)): fp16 autocast and loss scaling on a
+T4 (finite loss over all 64 steps), the 1.5B model, a full 2-epoch run, the Kaggle image and the pin installs (after
+the torchao fix), the CUDA 13 vLLM virtualenv, all three vLLM server starts, GPTQ calibration with llm-compressor and
+Marlin serving, tensor parallel 2, nvidia-smi memory sampling, and the accuracy and throughput results.
+
+**Still not verified:** the CUDA 12.9 vLLM route (the Kaggle driver supports CUDA 13), the FP8 fallback (GPTQ
+succeeded), the tunnel cell, `eval_endpoint.py` and the live app against a real vLLM server, the Colab image and its
+one-GPU path, the Kaggle and Colab UI steps as written above, a second seed, and the TP=2 concurrency-16 throughput
+with the prefix cache controlled.
 
 ## Caveats
 
@@ -348,6 +530,8 @@ throughput result.
 - **Serving numbers are for a 1.5B model on a T4.** They show the method and the trade-offs (memory, throughput,
   latency) on cheap hardware, not what an 8B or 70B model does on an H100. The prompts share a long prefix (system
   prompt, task, schema), so vLLM's prefix caching, on by default, helps time to first token; outputs stop at the end
-  of sequence, so tokens/s depends on answer length.
+  of sequence, so tokens/s depends on answer length. The load tests resend the same test prompts at concurrency 8 and
+  16, which made the fp16 TP=2 concurrency-16 figure a warm-cache artefact (see
+  [Results](#why-fp16-tp2-at-concurrency-16-shows-7076-tokenss)).
 - **Not built**: TensorRT-LLM or NIM packaging of the fine-tuned model, a GGUF export, multiple seeds, a larger or
   hand-written test set, and preference tuning.

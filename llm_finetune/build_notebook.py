@@ -40,8 +40,8 @@ CLOUDFLARED = "2026.10.7"
 
 INTRO = """# QLoRA fine-tune of an open model for the Sales AI Copilot, then vLLM serving on a T4
 
-**Status: not yet run on a GPU; no accuracy or throughput numbers.** The notebook has only been run end to end as a
-CPU smoke test (0.5B model, 3 optimiser steps, a stub server in place of vLLM); see `llm_finetune/README.md`.
+**Status: run end to end on Kaggle (2x T4) on 29 Nov 2026.** Results, with confidence intervals and caveats, are in
+`llm_finetune/README.md` and `llm_finetune/results/results_kaggle_t4x2.json`.
 
 What it does, on a free Kaggle (2x T4) or Colab (1x T4) GPU:
 
@@ -144,7 +144,11 @@ if int((installed("pydantic") or "0").split(".")[0]) < 2:
     need.append("pydantic==2.14.4")
 if need:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *need])
-print({p: installed(p) for p in [*PINS, "pydantic", "torch"]})
+# Kaggle's image ships torchao 0.10; peft rejects torchao < 0.16 when loading an adapter onto an fp16 base,
+# even though nothing here uses torchao, so remove it.
+if installed("torchao"):
+    subprocess.check_call([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"])
+print({p: installed(p) for p in [*PINS, "pydantic", "torch", "torchao"]})
 assert all(installed(p) == v for p, v in PINS.items()), "pinned versions are not active: restart the session, run all"
 """
 
@@ -451,8 +455,9 @@ measured on the same requests.
 
 Every server uses the same fixed KV cache size, so peak GPU memory differs only by weights, activations and graphs.
 Load: concurrency {conc} with the test prompts (concurrency 1 uses the first {c1}); temperature 0; up to
-{max_new} new tokens. Nothing in this section was run before release: it is written against vLLM {vllm}'s CLI and
-OpenAI-compatible API (flags and log lines checked in its source), but it is unverified on a GPU.
+{max_new} new tokens. This section ran on Kaggle (2x T4) with vLLM {vllm}. The load test resends the same test prompts at
+each concurrency on one server, so with prefix caching on, later loads can skip prefill; compare variants at concurrency
+1 and 8 (see the README).
 """
 
 INFER_HELPERS = """import signal, secrets, threading, urllib.request, urllib.error

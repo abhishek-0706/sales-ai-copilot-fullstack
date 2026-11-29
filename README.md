@@ -95,7 +95,7 @@ Embeddings: `EMBEDDER=hash` (default; deterministic feature hashing, no download
 
 ## Results (real, offline mode, run on 2026-11-24)
 
-**Tests:** backend `pytest`: **58 passed** (2 of them load the locally built fine-tuned embedder and are skipped when it is absent, as in CI). Front end `vitest`: **3 passed** (citation chips, empty state, and the Ask page sending the acting user's ID and rendering a cited answer). Front end production build: **succeeded** (`tsc` clean; JS bundle 275 kB, 86.6 kB gzipped). Manifest validation: 9 Kubernetes documents, compose and CI files parsed, no problems.
+**Tests:** backend `pytest`: **65 passed** (2 of them load the locally built fine-tuned embedder and are skipped when it is absent, as in CI). Front end `vitest`: **3 passed** (citation chips, empty state, and the Ask page sending the acting user's ID and rendering a cited answer). Front end production build: **succeeded** (`tsc` clean; JS bundle 275 kB, 86.6 kB gzipped). Manifest validation: 9 Kubernetes documents, compose and CI files parsed, no problems.
 
 **Evaluation** (`backend/eval/golden.json`: 33 questions = 22 direct, 5 paraphrased with little keyword overlap, 5 access-control negatives, 1 injection probe; plus a sweep of 5 personas x 12 accounts x 3 workflows). 96 responses and 129 model requests were inspected.
 
@@ -137,16 +137,23 @@ On held-out *synthetic* validation questions, vector MRR rose from 0.751 to 0.95
 
 Transfer to accounts left out of training was not measured (that run was stopped on the shared CPU). The accurate summary is "fine-tuned and measured: no significant gain on held-out paraphrases", not "improved retrieval".
 
-### Open-model LLM fine-tune and GPU serving (written and CPU smoke-tested; not yet run on a GPU)
+### Open-model LLM fine-tune and GPU serving (run once on two Kaggle T4 GPUs)
 
 [llm_finetune](llm_finetune/README.md) trains an open model for the Ask task and serves it efficiently, so the `openai_compat` provider can point at a model fine-tuned for this app. `make_dataset.py` runs 889 seller questions (24 intents, SDR, AE and manager personas, 12 accounts) through the app's own planner, retrieval, access control, injection quarantine and PII redaction, captures the exact prompt the app sends, and pairs it with a deterministic target built from the structured record that holds the fact (cited, with PII placeholders), or with the app's abstention when the persona did not receive that record. Test accounts are never seen in training, and the 237-row test set was frozen (SHA-256) before any training. A generated, self-contained notebook QLoRA-fine-tunes `Qwen2.5-1.5B-Instruct` (4-bit NF4 base; transformers, peft, trl, bitsandbytes) on a free Kaggle or Colab T4, scores base vs fine-tuned with the app's own validators (schema, citation validity with the independent access oracle, abstention, fact accuracy, ROUGE-L, bootstrap intervals), then serves the merged model with vLLM 0.32.0 and compares fp16 with GPTQ W4A16 (tokens/s, latency p50/p95 at concurrency 1, 8 and 16, time to first token, peak GPU memory) and tensor parallel 2 vs 1. `eval_endpoint.py` scores any OpenAI-compatible endpoint through the app's own provider.
 
-**Status: not yet run on a GPU; no accuracy or throughput numbers.** Verified here: the dataset build and its leakage checks; the scorer, which gives the app's offline generator 0.68 behaviour accuracy and 0.58 fact accuracy on the frozen test set (0.35 on its held-out question wordings); `eval_endpoint.py` over real HTTP through the app's provider against a stub server (the prompts the live app builds match all 237 frozen ones); and the whole notebook as a CPU smoke run with a 0.5B model, 3 QLoRA steps on a 4-bit base and a stub server in place of vLLM. Its dataset checks add 7 tests to the backend suite (65 pass).
+**Status: run once on Kaggle (two Tesla T4 GPUs, 29 November 2026), one seed; every number is in [results_kaggle_t4x2.json](llm_finetune/results/results_kaggle_t4x2.json) and explained in the [folder README](llm_finetune/README.md#results-from-the-gpu-run).** On the 237-row frozen test set (accounts never seen in training), with 95% intervals:
+
+- Fine-tuned vs base: valid JSON 1.000 vs 0.734, correct abstention 0.932 vs 0.178, behaviour accuracy 0.823 vs 0.578 (paired +0.245, +0.169 to +0.325).
+- The cost: it wrongly abstains on 0.226 of answerable questions (base 0.000), and its fact-accuracy (+0.037, -0.043 to +0.116) and citation-hit (+0.055, -0.031 to +0.140) gains over the base model are not significant. Against the app's offline generator, fact accuracy is +0.152 (+0.067 to +0.232).
+- Serving with vLLM 0.32.0: GPTQ W4A16 cut the weights from 2.98 to 1.12 GiB with no significant quality change and raised single-stream output from 45.8 to 77.7 tokens/s on one T4; tensor parallel 2 gave 221.1 tokens/s at concurrency 8 against 133.9 on one GPU.
+- The TP=2 figure of 707.6 tokens/s at concurrency 16 is not a clean result: the load test resends the same prompts, and only the TP=2 server's KV cache could hold all of them, so prefix caching skipped most of the prefill.
+
+Verified before the GPU run: the dataset build and its leakage checks; the scorer (the app's offline generator: 0.68 behaviour accuracy, 0.58 fact accuracy, 0.35 on held-out question wordings); `eval_endpoint.py` over real HTTP through the app's provider against a stub server (the prompts the live app builds match all 237 frozen ones); and the whole notebook as a CPU smoke run. Its dataset checks add 7 tests to the backend suite (65 pass).
 
 ## What was not done or not verified
 
 - **No LLM-mode run** (no `NVIDIA_API_KEY` or `GEMINI_API_KEY` was available). Only mocked-HTTP tests cover those providers.
-- **The open-model fine-tune notebook ([llm_finetune](llm_finetune/README.md)) has not run on a GPU.** Its vLLM, GPTQ and tensor-parallel cells are written against vLLM 0.32.0's CLI and checked against its source, but have never executed.
+- **The open-model fine-tune ([llm_finetune](llm_finetune/README.md)) has one GPU run** (Kaggle, two T4s, one seed, synthetic templated data). Not run: other seeds, the Colab and CUDA 12.9 routes, the FP8 fallback, the tunnel cell, and `eval_endpoint.py` or the live app against the real vLLM server. The fp16 TP=2 throughput at concurrency 16 is a prefix-cache artefact and needs a rerun with the cache controlled.
 - **Containers**: Docker is not installed on the development machine. Both images (`backend`, `frontend`) are built by the GitHub Actions `images` job (built, not pushed; passing since 24 Nov 2026), but the containers were never started and `docker-compose.yml` was never run. The Kubernetes manifests were validated statically (`scripts/validate_manifests.py`), not applied to a cluster.
 - Authentication is a demo `X-User-Id` header with fixed personas. Production would use OIDC/JWT from the company identity provider, with role and territory taken from token claims.
 - No streaming responses, so time-to-first-token is not measured.
@@ -186,7 +193,7 @@ frontend/
   src/pages       Accounts, AccountBrief (+ next-best-actions), MeetingPrep, Ask
   src/components  citations and source drawer, trace/guardrail panel
 llm_finetune/     open-model QLoRA fine-tune + vLLM serving notebook (Kaggle/Colab T4), dataset builder,
-                  frozen test set, scorer, endpoint evaluator (not yet run on a GPU)
+                  frozen test set, scorer, endpoint evaluator, results/ (one Kaggle T4 x2 run)
 deploy/k8s/       Kubernetes manifests + kustomization
 api/index.py      Vercel entry point for the live demo (with vercel.json, .vercelignore, requirements.txt)
 scripts/          validate_manifests.py
