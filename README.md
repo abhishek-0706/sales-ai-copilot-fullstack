@@ -89,7 +89,7 @@ Regenerate artefacts: `python backend/scripts/generate_data.py` (synthetic data)
 | Self-hosted NIM, vLLM, Ollama | `LLM_PROVIDER=openai_compat`, `LLM_BASE_URL=http://host:port/v1`, `LLM_MODEL=...`, optional `LLM_API_KEY` | Same code path; for example Ollama at `http://localhost:11434/v1`. |
 | Gemini (optional) | `GEMINI_API_KEY=...` or `LLM_PROVIDER=gemini` | REST `generateContent` with JSON response MIME type. |
 
-`LLM_API_KEY` takes precedence over `NVIDIA_API_KEY`. `LLM_JSON_MODE=true` also sends `response_format={"type":"json_object"}` for servers that support it. The NIM and Gemini clients are tested against mocked HTTP only (request shape, auth header, usage parsing, error handling); **they were not called against live endpoints.**
+`LLM_API_KEY` takes precedence over `NVIDIA_API_KEY`. `LLM_JSON_MODE=true` also sends `response_format={"type":"json_object"}` for servers that support it, and `LLM_EXTRA_BODY` merges a JSON object into the request body for server-specific switches (for example `{"chat_template_kwargs": {"enable_thinking": false}}` on a reasoning model); it cannot override `model` or `messages`. **The NIM path has now been run against the live NVIDIA API catalog** (see [Live run on NVIDIA NIM](#live-run-on-nvidia-nim)). The Gemini client is still covered by mocked HTTP only.
 
 Embeddings: `EMBEDDER=hash` (default; deterministic feature hashing, no download) or `EMBEDDER=fastembed` (local `BAAI/bge-small-en-v1.5` ONNX model through fastembed, about 65 MB downloaded once into `backend/.models`, then offline). Install with `pip install -r backend/requirements-local-embeddings.txt`. `EMBEDDER=finetuned` loads a bge-small fine-tuned on this corpus from `backend/.models/bge-small-en-v1.5-sales-ft` (ONNX through fastembed, no torch at runtime); build it with [backend/finetune](backend/finetune/README.md). If the files are missing, startup fails with instructions rather than falling back silently.
 
@@ -151,9 +151,52 @@ Transfer to accounts left out of training was not measured (that run was stopped
 
 Verified before the GPU run: the dataset build and its leakage checks; the scorer (the app's offline generator: 0.68 behaviour accuracy, 0.58 fact accuracy, 0.35 on held-out question wordings); `eval_endpoint.py` over real HTTP through the app's provider against a stub server (the prompts the live app builds match all 237 frozen ones); and the whole notebook as a CPU smoke run. Its dataset checks add 7 tests to the backend suite (65 pass).
 
+### Live run on NVIDIA NIM
+
+The `openai_compat` provider was pointed at the hosted NVIDIA API catalog (`https://integrate.api.nvidia.com/v1`,
+`nvidia/nemotron-3.5-lightning-30b-a3b`) and run twice: the app's own golden evaluation, and the frozen 237-row test
+set from [llm_finetune](llm_finetune/README.md) scored by the same validators as the fine-tuned model. Raw results:
+[backend/eval/results](backend/eval/results) and [llm_finetune/results](llm_finetune/results).
+
+**Reasoning has to be turned off for this app.** On the default chat template the model emits a reasoning block
+before the JSON, so only 0.677 of responses parsed. With
+`LLM_EXTRA_BODY={"chat_template_kwargs": {"enable_thinking": false}}` that rose to 0.996, and the app's golden
+answer-fact rate went from 0.741 to 0.926.
+
+**Golden evaluation through NIM** (33 questions, 131 model requests, thinking off): evidence hit rate 1.000,
+citation hit rate 0.963, citation validity 1.000, answer fact rate 0.926, groundedness 1.000, access leakage 0,
+prompt injections reaching the model 0, PII values in prompts 0. One negative case (`n02`) failed the gate: no
+restricted record was retrieved, but the refusal text repeated a term the case forbids. The offline generator passes
+the same case, so this is a model-wording failure, not a retrieval or access failure.
+
+**Hosted 30B vs the fine-tuned 1.5B**, on the rows both completed (228 of 237; 9 HTTP errors on the free tier), with
+paired 95% intervals:
+
+| Metric | Offline generator | Base 1.5B | Fine-tuned 1.5B | Hosted 30B (NIM) | Fine-tuned minus hosted |
+|---|---|---|---|---|---|
+| Valid JSON | 1.000 | 0.728 | 1.000 | 0.996 | +0.004 (0.000 to +0.013) |
+| Right action (answer or refuse) | 0.667 | 0.579 | 0.825 | 0.860 | -0.035 (-0.101 to +0.031) |
+| Fact correct, answerable rows | 0.563 | 0.690 | 0.734 | **0.949** | **-0.215** (-0.285 to -0.146) |
+| Citation hit, answerable rows | 0.595 | 0.684 | 0.741 | **0.968** | **-0.228** (-0.304 to -0.158) |
+| Fact correct, held-out wordings | 0.337 | 0.627 | 0.627 | **0.916** | **-0.289** (-0.398 to -0.181) |
+| Correct refusal, should-refuse rows | 0.571 | 0.186 | **0.943** | 0.586 | **+0.357** (+0.243 to +0.471) |
+| False refusal, answerable rows (lower is better) | 0.281 | 0.000 | 0.226 | **0.018** | |
+
+**What that means.** The fine-tune bought format compliance and refusal behaviour, not knowledge: the hosted 30B
+model is significantly better at getting the fact right and citing it, and the gap is widest on question wordings the
+fine-tune never saw. The fine-tuned 1.5B wins only on refusing when a fact is missing or out of scope, and it pays
+for that with 22.6% false refusals against the hosted model's 1.8%. For this app the honest reading is that a small
+fine-tune is a cost and control trade-off, not an accuracy win, and that the refusal policy belongs in the
+application rather than in the weights.
+
+**Limits.** One hosted model, one day, one run each; the free tier forced a throttling wrapper (1.6 s minimum spacing,
+retry on 429/5xx) around the provider, so the per-row times in those files include waiting and are **not** latency
+measurements; 9 rows still failed and are excluded. The hosted model was not fine-tuned on this task, and the
+fine-tuned model is 20x smaller and was served locally.
+
 ## What was not done or not verified
 
-- **No LLM-mode run** (no `NVIDIA_API_KEY` or `GEMINI_API_KEY` was available). Only mocked-HTTP tests cover those providers.
+- **The Gemini provider has never been called live**; only mocked-HTTP tests cover it. The NIM path has been run live (below), but on one hosted model, one day, over a rate-limited free tier.
 - **The open-model fine-tune ([llm_finetune](llm_finetune/README.md)) has one GPU run** (Kaggle, two T4s, one seed, synthetic templated data). Not run: other seeds, the Colab and CUDA 12.9 routes, the FP8 fallback, the tunnel cell, and `eval_endpoint.py` or the live app against the real vLLM server. The fp16 TP=2 throughput at concurrency 16 is a prefix-cache artefact and needs a rerun with the cache controlled.
 - **Containers**: Docker is not installed on the development machine. Both images (`backend`, `frontend`) are built by the GitHub Actions `images` job (built, not pushed; passing since 24 Nov 2026), but the containers were never started and `docker-compose.yml` was never run. The Kubernetes manifests were validated statically (`scripts/validate_manifests.py`), not applied to a cluster.
 - Authentication is a demo `X-User-Id` header with fixed personas. Production would use OIDC/JWT from the company identity provider, with role and territory taken from token claims.

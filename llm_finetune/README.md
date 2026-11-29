@@ -175,6 +175,16 @@ compare variants at concurrency 1 and 8, where all three started from the same c
 then the first 32 test prompts). A fair rerun would turn prefix caching off for the load tests, restart the server
 before each load, or send different prompts per load.
 
+### Compared with a hosted 30B model on NVIDIA NIM
+
+The same frozen test set was later scored through `eval_endpoint.py` against the hosted NVIDIA API catalog
+(`nvidia/nemotron-3.5-lightning-30b-a3b`, thinking disabled). On the 228 rows both completed, the hosted model is
+significantly better at fact accuracy (0.949 vs 0.734), citation hit (0.968 vs 0.741) and held-out wordings
+(0.916 vs 0.627); the fine-tuned 1.5B is better only at correct refusal (0.943 vs 0.586) and over-refuses far more
+(0.226 vs 0.018). The full table, method and limits are in the
+[main README](../README.md#live-run-on-nvidia-nim); raw files are in [results/](results). The fine-tune therefore
+bought format compliance and refusal behaviour, not knowledge.
+
 ### Trade-offs and caveats from this run
 
 - **False abstention rose from 0.000 to 0.226** (37 of 164 answerable questions; paired +0.226, +0.165 to +0.293). The

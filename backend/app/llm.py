@@ -62,11 +62,13 @@ class OpenAICompatProvider:
     name = "openai_compat"
 
     def __init__(self, base_url: str, model: str, api_key: str | None, timeout_s: float = 60.0,
-                 json_mode: bool = False, transport: httpx.BaseTransport | None = None):
+                 json_mode: bool = False, transport: httpx.BaseTransport | None = None,
+                 extra_body: dict | None = None):
         self.base_url = base_url.rstrip("/")
         self.model = model
         self._key = api_key
         self._json_mode = json_mode
+        self._extra_body = {k: v for k, v in (extra_body or {}).items() if k not in ("model", "messages")}
         self._client = httpx.Client(timeout=timeout_s, transport=transport)
 
     def generate(self, req: GenerationRequest) -> LLMResult:
@@ -75,6 +77,7 @@ class OpenAICompatProvider:
                                    {"role": "user", "content": req.prompt}]}
         if self._json_mode:
             body["response_format"] = {"type": "json_object"}
+        body.update(self._extra_body)
         headers = {"Authorization": f"Bearer {self._key}"} if self._key else {}
         try:
             resp = self._client.post(f"{self.base_url}/chat/completions", json=body, headers=headers)
@@ -148,7 +151,8 @@ class OfflineProvider:
 def make_provider(settings: Settings) -> LLMProvider:
     if settings.llm_provider == "openai_compat":
         return OpenAICompatProvider(settings.llm_base_url, settings.llm_model, settings.llm_api_key,
-                                    settings.llm_timeout_s, settings.llm_json_mode)
+                                    settings.llm_timeout_s, settings.llm_json_mode,
+                                    extra_body=settings.llm_extra_body)
     if settings.llm_provider == "gemini":
         if not settings.gemini_api_key:
             raise ValueError("LLM_PROVIDER=gemini requires GEMINI_API_KEY")

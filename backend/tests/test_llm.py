@@ -32,6 +32,27 @@ def test_openai_compat_request_shape_and_usage():
     assert res.usage.total_tokens == 16 and not res.usage.estimated
 
 
+def test_openai_compat_extra_body_is_merged_but_cannot_replace_messages(monkeypatch):
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    monkeypatch.setenv("LLM_EXTRA_BODY", '{"chat_template_kwargs": {"enable_thinking": false}, "messages": []}')
+    extra = Settings.from_env().llm_extra_body
+    p = OpenAICompatProvider("http://x/v1", "m", "k", extra_body=extra, transport=httpx.MockTransport(handler))
+    p.generate(REQ)
+    assert seen["body"]["chat_template_kwargs"] == {"enable_thinking": False}
+    assert seen["body"]["messages"][1] == {"role": "user", "content": "user prompt"}
+
+
+def test_llm_extra_body_must_be_a_json_object(monkeypatch):
+    monkeypatch.setenv("LLM_EXTRA_BODY", "[1, 2]")
+    with pytest.raises(ValueError):
+        Settings.from_env()
+
+
 def test_openai_compat_without_key_for_local_servers():
     seen = {}
 

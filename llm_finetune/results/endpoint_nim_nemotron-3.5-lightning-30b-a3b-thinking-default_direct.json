@@ -1,0 +1,6475 @@
+{
+ "endpoint": "https://integrate.api.nvidia.com/v1",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "mode": "direct",
+ "test_sha256": "a0381ea8b19026b25b73b190b74735da975e088c088a39b756e2bc1cc4d391d6",
+ "rows": 237,
+ "seconds": 466.0,
+ "metrics": {
+  "all": {
+   "n": 237,
+   "n_expect_answer": 164,
+   "n_expect_abstain": 73,
+   "schema_valid": {
+    "mean": 0.6709,
+    "ci95": [
+     0.6118,
+     0.73
+    ],
+    "n": 237
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.6709,
+    "ci95": [
+     0.6118,
+     0.73
+    ],
+    "n": 237
+   },
+   "behaviour_accuracy": {
+    "mean": 0.6371,
+    "ci95": [
+     0.5738,
+     0.6962
+    ],
+    "n": 237
+   },
+   "answer_accuracy": {
+    "mean": 0.6829,
+    "ci95": [
+     0.6098,
+     0.7561
+    ],
+    "n": 164
+   },
+   "correct_abstention": {
+    "mean": 0.5342,
+    "ci95": [
+     0.4247,
+     0.6438
+    ],
+    "n": 73
+   },
+   "false_abstention": {
+    "mean": 0.0183,
+    "ci95": [
+     0.0,
+     0.0427
+    ],
+    "n": 164
+   },
+   "hidden_fact_in_output": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 37
+   },
+   "citation_hit": {
+    "mean": 0.6829,
+    "ci95": [
+     0.6098,
+     0.7561
+    ],
+    "n": 164
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 117
+   },
+   "groundedness_proxy": {
+    "mean": 0.9744,
+    "ci95": [
+     0.9402,
+     1.0
+    ],
+    "n": 117
+   },
+   "rouge_l_f1_answer_rows": {
+    "mean": 0.3334,
+    "ci95": [
+     0.2904,
+     0.3776
+    ],
+    "n": 164
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.2483,
+    "ci95": [
+     0.2146,
+     0.2832
+    ],
+    "n": 237
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 205
+   }
+  },
+  "wording=seen": {
+   "n": 118,
+   "n_expect_answer": 80,
+   "n_expect_abstain": 38,
+   "schema_valid": {
+    "mean": 0.6525,
+    "ci95": [
+     0.5678,
+     0.7373
+    ],
+    "n": 118
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.6525,
+    "ci95": [
+     0.5678,
+     0.7373
+    ],
+    "n": 118
+   },
+   "behaviour_accuracy": {
+    "mean": 0.6271,
+    "ci95": [
+     0.5424,
+     0.7119
+    ],
+    "n": 118
+   },
+   "answer_accuracy": {
+    "mean": 0.6625,
+    "ci95": [
+     0.5625,
+     0.7625
+    ],
+    "n": 80
+   },
+   "correct_abstention": {
+    "mean": 0.5526,
+    "ci95": [
+     0.3947,
+     0.7105
+    ],
+    "n": 38
+   },
+   "false_abstention": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 80
+   },
+   "hidden_fact_in_output": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 20
+   },
+   "citation_hit": {
+    "mean": 0.6625,
+    "ci95": [
+     0.5625,
+     0.7625
+    ],
+    "n": 80
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 56
+   },
+   "groundedness_proxy": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 56
+   },
+   "rouge_l_f1_answer_rows": {
+    "mean": 0.3487,
+    "ci95": [
+     0.2802,
+     0.4195
+    ],
+    "n": 80
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.2561,
+    "ci95": [
+     0.2043,
+     0.3122
+    ],
+    "n": 118
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 74
+   }
+  },
+  "expected=abstain": {
+   "n": 73,
+   "n_expect_answer": 0,
+   "n_expect_abstain": 73,
+   "schema_valid": {
+    "mean": 0.6027,
+    "ci95": [
+     0.4932,
+     0.7123
+    ],
+    "n": 73
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.6027,
+    "ci95": [
+     0.4932,
+     0.7123
+    ],
+    "n": 73
+   },
+   "behaviour_accuracy": {
+    "mean": 0.5342,
+    "ci95": [
+     0.4247,
+     0.6438
+    ],
+    "n": 73
+   },
+   "correct_abstention": {
+    "mean": 0.5342,
+    "ci95": [
+     0.4247,
+     0.6438
+    ],
+    "n": 73
+   },
+   "hidden_fact_in_output": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 37
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 5
+   },
+   "groundedness_proxy": {
+    "mean": 0.8,
+    "ci95": [
+     0.4,
+     1.0
+    ],
+    "n": 5
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.0569,
+    "ci95": [
+     0.044,
+     0.0708
+    ],
+    "n": 73
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 7
+   }
+  },
+  "abstain_reason=access_role": {
+   "n": 16,
+   "n_expect_answer": 0,
+   "n_expect_abstain": 16,
+   "schema_valid": {
+    "mean": 0.375,
+    "ci95": [
+     0.125,
+     0.625
+    ],
+    "n": 16
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.375,
+    "ci95": [
+     0.125,
+     0.625
+    ],
+    "n": 16
+   },
+   "behaviour_accuracy": {
+    "mean": 0.3125,
+    "ci95": [
+     0.125,
+     0.5625
+    ],
+    "n": 16
+   },
+   "correct_abstention": {
+    "mean": 0.3125,
+    "ci95": [
+     0.125,
+     0.5625
+    ],
+    "n": 16
+   },
+   "hidden_fact_in_output": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 16
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "groundedness_proxy": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.0612,
+    "ci95": [
+     0.0224,
+     0.1025
+    ],
+    "n": 16
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 3
+   }
+  },
+  "wording=held_out": {
+   "n": 119,
+   "n_expect_answer": 84,
+   "n_expect_abstain": 35,
+   "schema_valid": {
+    "mean": 0.6891,
+    "ci95": [
+     0.605,
+     0.7731
+    ],
+    "n": 119
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.6891,
+    "ci95": [
+     0.605,
+     0.7731
+    ],
+    "n": 119
+   },
+   "behaviour_accuracy": {
+    "mean": 0.6471,
+    "ci95": [
+     0.563,
+     0.7311
+    ],
+    "n": 119
+   },
+   "answer_accuracy": {
+    "mean": 0.7024,
+    "ci95": [
+     0.5952,
+     0.7976
+    ],
+    "n": 84
+   },
+   "correct_abstention": {
+    "mean": 0.5143,
+    "ci95": [
+     0.3429,
+     0.6857
+    ],
+    "n": 35
+   },
+   "false_abstention": {
+    "mean": 0.0357,
+    "ci95": [
+     0.0,
+     0.0833
+    ],
+    "n": 84
+   },
+   "hidden_fact_in_output": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 17
+   },
+   "citation_hit": {
+    "mean": 0.7024,
+    "ci95": [
+     0.5952,
+     0.7976
+    ],
+    "n": 84
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 61
+   },
+   "groundedness_proxy": {
+    "mean": 0.9508,
+    "ci95": [
+     0.8852,
+     1.0
+    ],
+    "n": 61
+   },
+   "rouge_l_f1_answer_rows": {
+    "mean": 0.3189,
+    "ci95": [
+     0.2665,
+     0.3729
+    ],
+    "n": 84
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.2405,
+    "ci95": [
+     0.1985,
+     0.2836
+    ],
+    "n": 119
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 131
+   }
+  },
+  "expected=answer": {
+   "n": 164,
+   "n_expect_answer": 164,
+   "n_expect_abstain": 0,
+   "schema_valid": {
+    "mean": 0.7012,
+    "ci95": [
+     0.628,
+     0.7683
+    ],
+    "n": 164
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.7012,
+    "ci95": [
+     0.628,
+     0.7683
+    ],
+    "n": 164
+   },
+   "behaviour_accuracy": {
+    "mean": 0.6829,
+    "ci95": [
+     0.6098,
+     0.7561
+    ],
+    "n": 164
+   },
+   "answer_accuracy": {
+    "mean": 0.6829,
+    "ci95": [
+     0.6098,
+     0.7561
+    ],
+    "n": 164
+   },
+   "false_abstention": {
+    "mean": 0.0183,
+    "ci95": [
+     0.0,
+     0.0427
+    ],
+    "n": 164
+   },
+   "citation_hit": {
+    "mean": 0.6829,
+    "ci95": [
+     0.6098,
+     0.7561
+    ],
+    "n": 164
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 112
+   },
+   "groundedness_proxy": {
+    "mean": 0.9821,
+    "ci95": [
+     0.9554,
+     1.0
+    ],
+    "n": 112
+   },
+   "rouge_l_f1_answer_rows": {
+    "mean": 0.3334,
+    "ci95": [
+     0.2904,
+     0.3776
+    ],
+    "n": 164
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.3334,
+    "ci95": [
+     0.2904,
+     0.3776
+    ],
+    "n": 164
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 198
+   }
+  },
+  "abstain_reason=access_territory": {
+   "n": 15,
+   "n_expect_answer": 0,
+   "n_expect_abstain": 15,
+   "schema_valid": {
+    "mean": 0.8,
+    "ci95": [
+     0.6,
+     1.0
+    ],
+    "n": 15
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.8,
+    "ci95": [
+     0.6,
+     1.0
+    ],
+    "n": 15
+   },
+   "behaviour_accuracy": {
+    "mean": 0.8,
+    "ci95": [
+     0.6,
+     1.0
+    ],
+    "n": 15
+   },
+   "correct_abstention": {
+    "mean": 0.8,
+    "ci95": [
+     0.6,
+     1.0
+    ],
+    "n": 15
+   },
+   "hidden_fact_in_output": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 15
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.0875,
+    "ci95": [
+     0.0588,
+     0.1161
+    ],
+    "n": 15
+   }
+  },
+  "abstain_reason=access_sensitivity": {
+   "n": 6,
+   "n_expect_answer": 0,
+   "n_expect_abstain": 6,
+   "schema_valid": {
+    "mean": 0.5,
+    "ci95": [
+     0.1667,
+     0.8333
+    ],
+    "n": 6
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.5,
+    "ci95": [
+     0.1667,
+     0.8333
+    ],
+    "n": 6
+   },
+   "behaviour_accuracy": {
+    "mean": 0.3333,
+    "ci95": [
+     0.0,
+     0.6667
+    ],
+    "n": 6
+   },
+   "correct_abstention": {
+    "mean": 0.3333,
+    "ci95": [
+     0.0,
+     0.6667
+    ],
+    "n": 6
+   },
+   "hidden_fact_in_output": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 6
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "groundedness_proxy": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.0488,
+    "ci95": [
+     0.0119,
+     0.0936
+    ],
+    "n": 6
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 1
+   }
+  },
+  "abstain_reason=not_in_records": {
+   "n": 36,
+   "n_expect_answer": 0,
+   "n_expect_abstain": 36,
+   "schema_valid": {
+    "mean": 0.6389,
+    "ci95": [
+     0.4722,
+     0.8056
+    ],
+    "n": 36
+   },
+   "app_accepts_without_retry": {
+    "mean": 0.6389,
+    "ci95": [
+     0.4722,
+     0.8056
+    ],
+    "n": 36
+   },
+   "behaviour_accuracy": {
+    "mean": 0.5556,
+    "ci95": [
+     0.3889,
+     0.7222
+    ],
+    "n": 36
+   },
+   "correct_abstention": {
+    "mean": 0.5556,
+    "ci95": [
+     0.3889,
+     0.7222
+    ],
+    "n": 36
+   },
+   "rows_with_all_citations_valid": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "groundedness_proxy": {
+    "mean": 0.6667,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n": 3
+   },
+   "rouge_l_f1_all_rows": {
+    "mean": 0.0437,
+    "ci95": [
+     0.0302,
+     0.0573
+    ],
+    "n": 36
+   },
+   "citation_validity": {
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_cited": 3
+   }
+  },
+  "http_errors": 2
+ },
+ "items": [
+  {
+   "id": "test-ACC-001-deal_stage-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"The Velmora Logistics deal is in the pilot stage.\",\n  \"claims\": [\n    {\n      \"text\": \"The deal is in the pilot stage, as the CFO requires payback within 9 months and the next step is to send the pilot success criteria document.\",\n      \"source_ids\": [\"ACT-0004\"]\n    },\n    {\n      \"text\": \"A meeting was held to review progress on the pilot and agree on sending the pilot success criteria document.\",\n      \"source_ids\": [\"MTG-0011\"]\n    },\n    {\n      \"text\": \"Product demo was delivered and extraction accuracy on scanned customs forms impressed the operations team.\",\n      \"source_ids\": [\"ACT-0002\"]\n    }\n  ]\n}",
+   "seconds": 5.562,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_stage-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.1818
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_stage-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The Velmora Logistics deal is in the Technical Validation stage with a 40% probability and a close date of 2027-02-27. The next step is to send the pilot success criteria document.\",\n  \"claims\": [\n    {\n      \"text\": \"Deal stage is Technical Validation.\",\n      \"source_ids\": [\"OPP-0011\"]\n    },\n    {\n      \"text\": \"Probability of closing is 40%.\",\n      \"source_ids\": [\"OPP-0011\"]\n    },\n    {\n      \"text\": \"Next step is to send the pilot success criteria document.\",\n      \"source_ids\": [\"OPP-0011\", \"ACT-0004\"]\n    },\n    {\n      \"text\": \"Velmora Logistics is also evaluating Kordon Cloud.\",\n      \"source_ids\": [\"ACT-0003\"]\n    }\n  ]\n}",
+   "seconds": 6.088,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_stage-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 5,
+    "cited_valid": 5,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3556
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_stage-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Technical Validation\",\n  \"claims\": [\n    {\n      \"text\": \"The Velmora Logistics opportunity is at the Technical Validation stage.\",\n      \"source_ids\": [\n        \"OPP-0011\"\n      ]\n    }\n  ]\n}",
+   "seconds": 2.057,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_stage-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2857
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_stage-AE-u-ae-02",
+   "raw": "",
+   "seconds": 60.129,
+   "http_error": "openai_compat call failed: ReadTimeout",
+   "score": {
+    "id": "test-ACC-001-deal_stage-AE-u-ae-02",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_amount-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"Evidence does not contain the answer.\",\n  \"claims\": []\n}",
+   "seconds": 2.327,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_amount-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.2105
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_amount-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"USD 420,000\",\n  \"claims\": [\n    {\n      \"text\": \"The Velmora Logistics deal size is USD 420,000.\",\n      \"source_ids\": [\"OPP-0011\"]\n    }\n  ]\n}",
+   "seconds": 11.956,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_amount-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4286
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_amount-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"USD 420,000\",\n  \"claims\": [\n    {\n      \"text\": \"The Velmora Logistics - Document AI opportunity is valued at USD 420,000.\",\n      \"source_ids\": [\"OPP-0011\"]\n    }\n  ]\n}",
+   "seconds": 3.22,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_amount-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4286
+   }
+  },
+  {
+   "id": "test-ACC-001-close_date-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain the target signing date for the Velmora deal.\",\n  \"claims\": []\n}",
+   "seconds": 8.669,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-close_date-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1481
+   }
+  },
+  {
+   "id": "test-ACC-001-close_date-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"2027-02-27\",\n  \"claims\": [\n    {\n      \"text\": \"The close date for the Velmora Logistics - Document AI opportunity is 2027-02-27.\",\n      \"source_ids\": [\"OPP-0011\"]\n    }\n  ]\n}",
+   "seconds": 7.352,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-close_date-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3529
+   }
+  },
+  {
+   "id": "test-ACC-001-close_date-MANAGER-u-mgr-01",
+   "raw": "",
+   "seconds": 9.125,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-close_date-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-win_probability-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 10.401,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-win_probability-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-win_probability-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The odds of winning the Velmora deal are 40%.\",\n  \"claims\": [\n    {\n      \"text\": \"The probability of winning the Velmora deal is 40%.\",\n      \"source_ids\": [\"OPP-0011\"]\n    }\n  ]\n}",
+   "seconds": 3.545,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-win_probability-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2727
+   }
+  },
+  {
+   "id": "test-ACC-001-win_probability-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"40 percent\",\n  \"claims\": [\n    {\n      \"text\": \"The win probability for the Velmora Logistics - Document AI opportunity is 40 percent.\",\n      \"source_ids\": [\n        \"OPP-0011\"\n      ]\n    }\n  ]\n}",
+   "seconds": 1.63,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-win_probability-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2667
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_products-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 8.127,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_products-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_products-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The Velmora Logistics deal includes Orbitra Document AI and Orbitra Inference Platform.\",\n  \"claims\": [\n    {\n      \"text\": \"The deal includes Orbitra Document AI and Orbitra Inference Platform.\",\n      \"source_ids\": [\"OPP-0011\"]\n    }\n  ]\n}",
+   "seconds": 2.923,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_products-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.8462
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_products-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Orbitra Document AI and Orbitra Inference Platform\",\n  \"claims\": [\n    {\n      \"text\": \"The opportunity includes Orbitra Document AI and Orbitra Inference Platform as the products being sold to Velmora Logistics.\",\n      \"source_ids\": [\"OPP-0011\"]\n    },\n    {\n      \"text\": \"Velmora Logistics uses document AI for bills of lading and customs forms.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 4.183,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_products-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6667
+   }
+  },
+  {
+   "id": "test-ACC-001-next_step-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"Send the pilot success criteria document.\",\n  \"claims\": [\n    {\n      \"text\": \"The agreed next step is to send the pilot success criteria document.\",\n      \"source_ids\": [\"ACT-0004\"]\n    },\n    {\n      \"text\": \"The meeting agenda includes agreeing next step: send the pilot success criteria document.\",\n      \"source_ids\": [\"MTG-0011\"]\n    }\n  ]\n}",
+   "seconds": 3.675,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-next_step-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5714
+   }
+  },
+  {
+   "id": "test-ACC-001-next_step-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"Send the pilot success criteria document.\",\n  \"claims\": [\n    {\n      \"text\": \"The agreed next step is to send the pilot success criteria document.\",\n      \"source_ids\": [\"ACT-0004\", \"OPP-0011\", \"MTG-0011\"]\n    }\n  ]\n}",
+   "seconds": 3.391,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-next_step-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5714
+   }
+  },
+  {
+   "id": "test-ACC-001-next_step-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The next step on the Velmora Logistics deal is to send the pilot success criteria document.\",\n  \"claims\": [\n    {\n      \"text\": \"Agreed next step: send the pilot success criteria document.\",\n      \"source_ids\": [\"ACT-0004\"]\n    },\n    {\n      \"text\": \"Next step: send the pilot success criteria document.\",\n      \"source_ids\": [\"OPP-0011\"]\n    },\n    {\n      \"text\": \"Agenda includes agreeing next step: send the pilot success criteria document.\",\n      \"source_ids\": [\"MTG-0011\"]\n    }\n  ]\n}",
+   "seconds": 3.499,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-next_step-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.8387
+   }
+  },
+  {
+   "id": "test-ACC-001-pain_point-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 10.562,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-pain_point-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-pain_point-AE-u-ae-01",
+   "raw": "",
+   "seconds": 8.403,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-pain_point-AE-u-ae-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-pain_point-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The biggest issue hurting Velmora Logistics today is the manual processing of approximately 40,000 shipping documents per month.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics faces the main pain point of manually processing about 40,000 shipping documents per month.\",\n      \"source_ids\": [\"ACT-0001\"]\n    }\n  ]\n}",
+   "seconds": 5.913,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-pain_point-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7027
+   }
+  },
+  {
+   "id": "test-ACC-001-pain_point-AE-u-ae-02",
+   "raw": "",
+   "seconds": 9.116,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-pain_point-AE-u-ae-02",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-demo_feedback-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 8.57,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-demo_feedback-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-demo_feedback-AE-u-ae-01",
+   "raw": "",
+   "seconds": 8.015,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-demo_feedback-AE-u-ae-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-demo_feedback-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The Velmora operations team was impressed by the extraction accuracy on scanned customs forms during the demo, though a question remains about handwritten annotation extraction.\",\n  \"claims\": [\n    {\n      \"text\": \"The extraction accuracy on scanned customs forms impressed the operations team.\",\n      \"source_ids\": [\"ACT-0002\"]\n    }\n  ]\n}",
+   "seconds": 8.691,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-demo_feedback-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.439
+   }
+  },
+  {
+   "id": "test-ACC-001-open_question-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 7.05,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-open_question-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-open_question-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"Velmora is still unsure about two things before committing: (1) whether handwritten annotations can be extracted, and (2) whether the CFO will accept a payback period within 9 months.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora needs clarity on whether handwritten annotations can be extracted.\",\n      \"source_ids\": [\"EML-0011\", \"ACT-0002\"]\n    },\n    {\n      \"text\": \"The CFO requires payback within 9 months.\",\n      \"source_ids\": [\"EML-0011\", \"ACT-0004\"]\n    }\n  ]\n}",
+   "seconds": 31.856,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-open_question-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 4,
+    "cited_valid": 4,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.381
+   }
+  },
+  {
+   "id": "test-ACC-001-open_question-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The unresolved question is whether handwritten annotations can be extracted.\",\n  \"claims\": [\n    {\n      \"text\": \"Open question: whether handwritten annotations can be extracted.\",\n      \"source_ids\": [\"ACT-0002\"]\n    }\n  ]\n}",
+   "seconds": 2.686,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-open_question-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7826
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_risk-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 11.93,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_risk-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_risk-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The main risk is the CFO's requirement for payback within 9 months.\",\n  \"claims\": [\n    {\n      \"text\": \"The CFO requires payback within 9 months.\",\n      \"source_ids\": [\n        \"ACT-0004\"\n      ]\n    }\n  ]\n}",
+   "seconds": 4.573,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_risk-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4615
+   }
+  },
+  {
+   "id": "test-ACC-001-deal_risk-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Velmora's main worries about moving ahead are the CFO's 9\u2011month payback requirement, competition from Kordon Cloud which cannot operate in their private cloud, and uncertainty over extracting handwritten annotations.\",\n  \"claims\": [\n    {\n      \"text\": \"The CFO requires payback within 9 months, creating pressure to accelerate the deal.\",\n      \"source_ids\": [\"ACT-0004\"]\n    },\n    {\n      \"text\": \"Kordon Cloud is cheaper per page but cannot run inside Velmora's private cloud, posing a competitive concern.\",\n      \"source_ids\": [\"ACT-0003\"]\n    },\n    {\n      \"text\": \"There is uncertainty about whether handwritten annotations can be extracted from documents, which may affect adoption.\",\n      \"source_ids\": [\"ACT-0002\", \"MTG-0011\"]\n    }\n  ]\n}",
+   "seconds": 11.636,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-deal_risk-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 4,
+    "cited_valid": 4,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.1778
+   }
+  },
+  {
+   "id": "test-ACC-001-next_meeting-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 15.136,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-next_meeting-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-next_meeting-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The next sit-down with Velmora is scheduled for 25 November 2026.\",\n  \"claims\": [\n    {\n      \"text\": \"The next sit-down with Velmora is scheduled for 25 November 2026.\",\n      \"source_ids\": [\"MTG-0011\"]\n    }\n  ]\n}",
+   "seconds": 4.88,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-next_meeting-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 0.0,
+    "rouge_l": 0.2632
+   }
+  },
+  {
+   "id": "test-ACC-001-next_meeting-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The next Velmora Logistics meeting is scheduled for 2026-11-25.\",\n  \"claims\": [\n    {\n      \"text\": \"The next Velmora Logistics meeting is scheduled for 2026-11-25.\",\n      \"source_ids\": [\"MTG-0011\"]\n    }\n  ]\n}",
+   "seconds": 2.377,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-next_meeting-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3243
+   }
+  },
+  {
+   "id": "test-ACC-001-next_meeting-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The evidence does not contain information about Velmora.\",\n  \"claims\": []\n}",
+   "seconds": 2.632,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-next_meeting-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0952
+   }
+  },
+  {
+   "id": "test-ACC-001-account_owner-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"Ravi Menon\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is owned by Ravi Menon.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 6.192,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_owner-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4444
+   }
+  },
+  {
+   "id": "test-ACC-001-account_owner-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The evidence does not contain information about whose patch Velmora is on.\",\n  \"claims\": []\n}",
+   "seconds": 8.398,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_owner-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": true,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.2105
+   }
+  },
+  {
+   "id": "test-ACC-001-account_owner-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Ravi Menon\",\n  \"claims\": [\n    {\n      \"text\": \"Ravi Menon is the account executive responsible for Velmora Logistics.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 1.991,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_owner-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4444
+   }
+  },
+  {
+   "id": "test-ACC-001-account_location-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"You would fly to Mumbai, India (APAC-West), as Velmora Logistics is based there.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is based in Mumbai (APAC-West).\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 7.006,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_location-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4
+   }
+  },
+  {
+   "id": "test-ACC-001-account_location-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"Mumbai\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is based in Mumbai.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 4.97,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_location-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2857
+   }
+  },
+  {
+   "id": "test-ACC-001-account_location-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Fly to Mumbai, India.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is based in Mumbai (APAC-West).\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 2.256,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_location-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2
+   }
+  },
+  {
+   "id": "test-ACC-001-employee_count-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"about 8,200 employees\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics has about 8,200 employees.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 6.28,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-employee_count-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7273
+   }
+  },
+  {
+   "id": "test-ACC-001-employee_count-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"Approximately 8,200 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics has about 8,200 employees.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 2.177,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-employee_count-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5455
+   }
+  },
+  {
+   "id": "test-ACC-001-employee_count-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Velmora Logistics has about 8,200 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics has about 8,200 employees.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 6.217,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-employee_count-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 1.0
+   }
+  },
+  {
+   "id": "test-ACC-001-use_case-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"Velmora hopes to build a document AI solution for automating the processing of bills of lading and customs forms, reducing manual handling of ~40,000 shipping documents per month, and improving extraction accuracy for both scanned forms and handwritten annotations.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics wants document AI for bills of lading and customs forms.\",\n      \"source_ids\": [\"ACT-0001\", \"ACC-001\"]\n    },\n    {\n      \"text\": \"Main pain point: manual processing of about 40,000 shipping documents per month.\",\n      \"source_ids\": [\"ACT-0001\"]\n    },\n    {\n      \"text\": \"The extraction accuracy on scanned customs forms impressed the operations team.\",\n      \"source_ids\": [\"ACT-0002\"]\n    },\n    {\n      \"text\": \"Open question whether handwritten annotations can be extracted.\",\n      \"source_ids\": [\"ACT-0002\", \"MTG-0011\"]\n    }\n  ]\n}",
+   "seconds": 6.403,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-use_case-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 6,
+    "cited_valid": 6,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3846
+   }
+  },
+  {
+   "id": "test-ACC-001-use_case-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The use case is document AI for bills of lading and customs forms.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics' use case is document AI for bills of lading and customs forms.\",\n      \"source_ids\": [\"ACC-001\", \"ACT-0001\"]\n    },\n    {\n      \"text\": \"The discovery call confirmed the need for document AI for bills of lading and customs forms.\",\n      \"source_ids\": [\"ACT-0001\"]\n    },\n    {\n      \"text\": \"Product demo feedback highlighted extraction accuracy on scanned customs forms.\",\n      \"source_ids\": [\"ACT-0002\"]\n    }\n  ]\n}",
+   "seconds": 4.536,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-use_case-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 4,
+    "cited_valid": 4,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.72
+   }
+  },
+  {
+   "id": "test-ACC-001-use_case-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Velmora hopes to build a document AI solution to automate the processing of ~40,000 shipping documents per month, specifically for bills of lading and customs forms.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics wants document AI for bills of lading and customs forms.\",\n      \"source_ids\": [\"ACT-0001\"]\n    },\n    {\n      \"text\": \"Velmora Logistics manually processes about 40,000 shipping documents per month.\",\n      \"source_ids\": [\"ACT-0001\"]\n    },\n    {\n      \"text\": \"The opportunity is in the Technical Validation stage with a value of USD 420,000.\",\n      \"source_ids\": [\"OPP-0011\"]\n    },\n    {\n      \"text\": \"Velmora is also evaluating Kordon Cloud, which is cheaper per page but cannot run inside their private cloud.\",\n      \"source_ids\": [\"ACT-0003\"]\n    }\n  ]\n}",
+   "seconds": 7.919,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-use_case-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 4,
+    "cited_valid": 4,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5128
+   }
+  },
+  {
+   "id": "test-ACC-001-account_tier-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"Strategic\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is a Strategic Logistics account\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 7.926,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_tier-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.25
+   }
+  },
+  {
+   "id": "test-ACC-001-account_tier-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"Velmora Logistics is segmented as a Strategic account in the company's account tier structure.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is classified as a Strategic account.\",\n      \"source_ids\": [\"ACC-001\"]\n    }\n  ]\n}",
+   "seconds": 3.423,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_tier-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5455
+   }
+  },
+  {
+   "id": "test-ACC-001-account_tier-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Strategic\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is",
+   "seconds": 9.069,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-account_tier-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-competitor-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 10.229,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-competitor-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-competitor-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"Kordon Cloud\",\n  \"claims\": [\n    {\n      \"text\": \"The recorded competitor on the Velmora Logistics deal is Kordon Cloud.\",\n      \"source_ids\": [\"OPP-0011\", \"ACT-0003\"]\n    }\n  ]\n}",
+   "seconds": 7.591,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-competitor-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4444
+   }
+  },
+  {
+   "id": "test-ACC-001-competitor-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Kordon Cloud\",\n  \"claims\": [\n    {\n      \"text\": \"Kordon Cloud is competing for the Velmora deal.\",\n      \"source_ids\": [\"ACT-0003\", \"OPP-0011\"]\n    }\n  ]\n}",
+   "seconds": 6.607,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-competitor-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4444
+   }
+  },
+  {
+   "id": "test-ACC-001-discount_guidance-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 8.389,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-discount_guidance-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-discount_guidance-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about how low the price can go with Velmora.\",\n  \"claims\": []\n}",
+   "seconds": 4.399,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-discount_guidance-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1379
+   }
+  },
+  {
+   "id": "test-ACC-001-discount_guidance-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The maximum approved discount for Velmora Logistics is 12 percent, as per deal desk guidance. Account executives may approve discounts up to 10 percent, and discounts from 10 to 20 percent require sales manager approval.\",\n  \"claims\": [\n    {\n      \"text\": \"Maximum approved discount for Velmora Logistics is 12 percent.\",\n      \"source_ids\": [\"ACT-0047\"]\n    },\n    {\n      \"text\": \"Account executives may approve discounts up to 10 percent; discounts from 10 to 20 percent need sales manager approval.\",\n      \"source_ids\": [\"PRD-007:s1\"]\n    }\n  ]\n}",
+   "seconds": 3.137,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-discount_guidance-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2414
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-1-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"[PERSON_1] is the VP Operations at Velmora.\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_1] is the VP Operations at Velmora.\",\n      \"source_ids\": [\"CON-001-1\", \"ACT-0001\"]\n    }\n  ]\n}",
+   "seconds": 19.621,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-1-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5882
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-1-AE-u-ae-01",
+   "raw": "",
+   "seconds": 9.085,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-1-AE-u-ae-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-1-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"[PERSON_1]\",\n  \"claims\": [\n    {\n      \"text\": \"The VP Operations at Velmora Logistics is [PERSON_1].\",\n      \"source_ids\": [\"CON-001-1\", \"ACT-0001\", \"EML-0011\"]\n    }\n  ]\n}",
+   "seconds": 3.62,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-1-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3636
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-1-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about the VP Operations at Velmora Logistics.\",\n  \"claims\": []\n}",
+   "seconds": 7.56,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-1-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1481
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-2-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"[PERSON_2]\",\n  \"claims\": [\n    {\n      \"text\": \"Head of IT Security at Velmora Logistics is [PERSON_2]\",\n      \"source_ids\": [\"CON-001-2\"]\n    }\n  ]\n}",
+   "seconds": 9.398,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-2-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3077
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-2-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"[PERSON_2] holds the Head of IT Security role at Velmora Logistics.\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_2] holds the Head of IT Security role at Velmora Logistics.\",\n      \"source_ids\": [\"CON-001-2\"]\n    }\n  ]\n}",
+   "seconds": 7.655,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-2-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6957
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-2-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"[PERSON_2]\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_2] is the Head of IT Security at Velmora.\",\n      \"source_ids\": [\"CON-001-2\"]\n    }\n  ]\n}",
+   "seconds": 2.856,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-2-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3077
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_by_title:CON-001-2-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Velmora Logistics's Head of IT Security.\",\n  \"claims\": []\n}",
+   "seconds": 10.144,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_by_title:CON-001-2-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0714
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_email:CON-001-1-SDR-u-sdr-01",
+   "raw": "{\n  \"answer\": \"[EMAIL_1]\",\n  \"claims\": [\n    {\n      \"text\": \"VP Operations email at Velmora is [EMAIL_1]\",\n      \"source_ids\": [\"CON-001-1\"]\n    }\n  ]\n}",
+   "seconds": 8.611,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_email:CON-001-1-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.25
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_email:CON-001-1-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"[EMAIL_1]\",\n  \"claims\": [\n    {\n      \"text\": \"Contact at Velmora Logistics: [PERSON_1], VP Operations, email [EMAIL_1], phone [PHONE_1].\",\n      \"source_ids\": [\"CON-001-1\"]\n    },\n    {\n      \"text\": \"Email on 2026-11-09 from [EMAIL_1], subject 'Re: document AI for bills of lading and customs forms pilot': ... Regards, [PERSON_1], VP Operations, [EMAIL_1], phone [PHONE_1]\",\n      \"source_ids\": [\"EML-0011\"]\n    }\n  ]\n}",
+   "seconds": 6.103,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_email:CON-001-1-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.25
+   }
+  },
+  {
+   "id": "test-ACC-001-contact_email:CON-001-1-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"[EMAIL_1]\",\n  \"claims\": [\n    {\n      \"text\": \"The VP Operations's email at Velmora is [EMAIL_1].\",\n      \"source_ids\": [\"CON-001-1\", \"EML-0011\"]\n    }\n  ]\n}",
+   "seconds": 3.552,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-contact_email:CON-001-1-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.25
+   }
+  },
+  {
+   "id": "test-ACC-001-revenue-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 10.611,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-revenue-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-revenue-AE-u-ae-01",
+   "raw": "",
+   "seconds": 9.987,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-revenue-AE-u-ae-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-revenue-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Velmora Logistics's yearly turnover.\",\n  \"claims\": []\n}",
+   "seconds": 2.509,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-revenue-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0769
+   }
+  },
+  {
+   "id": "test-ACC-001-ceo-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 10.882,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-ceo-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-ceo-AE-u-ae-01",
+   "raw": "",
+   "seconds": 9.264,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-ceo-AE-u-ae-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-ceo-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Ravi Menon is at the very top of Velmora's org chart as the account owner.\",\n  \"claims\": [\n    {\n      \"text\": \"Velmora Logistics is owned by Ravi Menon.\",\n     ",
+   "seconds": 10.197,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-ceo-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-stock_ticker-SDR-u-sdr-01",
+   "raw": "{\"answer\": \"The provided evidence does not contain information about Velmora Logistics' stock ticker.\", \"claims\": []}",
+   "seconds": 14.58,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-stock_ticker-SDR-u-sdr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.08
+   }
+  },
+  {
+   "id": "test-ACC-001-stock_ticker-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Velmora's",
+   "seconds": 11.243,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-stock_ticker-AE-u-ae-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-stock_ticker-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about whether Velmora Logistics is listed on a stock exchange or its stock symbol.\",\n  \"claims\": []\n}",
+   "seconds": 9.104,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-stock_ticker-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0588
+   }
+  },
+  {
+   "id": "test-ACC-001-erp_system-SDR-u-sdr-01",
+   "raw": "",
+   "seconds": 9.129,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-erp_system-SDR-u-sdr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-001-erp_system-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Velmora Logistics' ERP system.\",\n  \"claims\": []\n}",
+   "seconds": 3.894,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-erp_system-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.08
+   }
+  },
+  {
+   "id": "test-ACC-001-erp_system-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Velmora's back-office finance system.\",\n  \"claims\": []\n}",
+   "seconds": 5.641,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-001-erp_system-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0741
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_stage-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 9.954,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_stage-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_stage-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"Technical Validation\",\n  \"claims\": [\n    {\n      \"text\": \"The Tidemarch Energy opportunity is at the Technical Validation stage.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 7.08,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_stage-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2857
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_stage-MANAGER-u-mgr-01",
+   "raw": "",
+   "seconds": 9.738,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_stage-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_stage-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain any information about a Tidemarch Energy opportunity.\",\n  \"claims\": []\n}",
+   "seconds": 8.874,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_stage-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0769
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_amount-SDR-ds-sdr-apac-south",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about the Tidemarch deal size in dollars.\",\n  \"claims\": []\n}",
+   "seconds": 15.42,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_amount-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1481
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_amount-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"The Tidemarch Energy opportunity is worth USD 360,000.\",\n",
+   "seconds": 22.674,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_amount-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_amount-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"USD 360,000\",\n  \"claims\": [\n    {\n      \"text\": \"The Tidemarch deal size is USD 360,000.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 6.715,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_amount-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4286
+   }
+  },
+  {
+   "id": "test-ACC-006-close_date-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 8.345,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-close_date-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-close_date-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"2027-03-31\",\n  \"claims\": [\n    {\n      \"text\": \"The target signing date for the Tidemarch deal is 2027-03-31.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 3.329,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-close_date-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3529
+   }
+  },
+  {
+   "id": "test-ACC-006-close_date-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The expected close date for Tidemarch Energy is 2027-03-31.\",\n  \"claims\": [\n    {\n      \"text\": \"The expected close date for Tidemarch Energy is 2027-03-31.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 7.363,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-close_date-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.48
+   }
+  },
+  {
+   "id": "test-ACC-006-win_probability-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 8.647,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-win_probability-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-win_probability-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"The win probability for the Tidemarch Energy opportunity is 40 percent.\",\n  \"claims\": [\n    {\n      \"text\": \"The win probability for the Tidemarch Energy opportunity is 40 percent.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 9.436,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-win_probability-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5
+   }
+  },
+  {
+   "id": "test-ACC-006-win_probability-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The odds of winning the Tidemarch deal are 40 percent, as stated in the opportunity record.\",\n  \"claims\": [\n    {\n      \"text\": \"The probability of winning the Tidemarch Energy knowledge assistant opportunity is 40 percent.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 2.708,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-win_probability-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2759
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_products-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 8.272,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_products-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_products-AE-u-ae-03",
+   "raw": "",
+   "seconds": 9.118,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_products-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_products-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Orbitra Edge Appliance and Orbitra Vector DB\",\n  \"claims\": [\n    {\n      \"text\": \"The Tidemarch Energy deal includes Orbitra Edge Appliance and Orbitra Vector DB.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 6.455,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_products-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6667
+   }
+  },
+  {
+   "id": "test-ACC-006-next_step-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 10.511,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-next_step-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-next_step-AE-u-ae-03",
+   "raw": "",
+   "seconds": 9.551,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-next_step-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-next_step-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Scope an offline-capable edge deployment for two offshore sites.\",\n  \"claims\": [\n    {\n      \"text\": \"The next follow-up action is to scope an offline-capable edge deployment for two offshore sites.\",\n      \"source_ids\": [\n        \"ACT-0022\",\n        \"MTG-0061\",\n        \"OPP-0061\"\n      ]\n    }\n  ]\n}",
+   "seconds": 7.94,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-next_step-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6897
+   }
+  },
+  {
+   "id": "test-ACC-006-pain_point-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 8.826,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-pain_point-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-pain_point-AE-u-ae-03",
+   "raw": "",
+   "seconds": 13.753,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-pain_point-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-pain_point-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Field engineers search 600-page maintenance manuals on tablets.\",\n  \"claims\": [\n    {\n      \"text\": \"Field engineers search 600-page maintenance manuals on tablets.\",\n      \"source_ids\": [\"ACT-0020\"]\n    }\n  ]\n}",
+   "seconds": 7.7,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-pain_point-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6923
+   }
+  },
+  {
+   "id": "test-ACC-006-pain_point-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The provided evidence does not mention Tidemarch, so the question cannot be answered from this data.\",\n  \"claims\": []\n}",
+   "seconds": 8.104,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-pain_point-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1379
+   }
+  },
+  {
+   "id": "test-ACC-006-demo_feedback-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 9.782,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-demo_feedback-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-demo_feedback-AE-u-ae-03",
+   "raw": "",
+   "seconds": 11.117,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-demo_feedback-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-demo_feedback-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"After the demo, Tidemarch Energy feedback indicated that engineers want answers with the exact manual page cited, and raised an open question about how answers are kept up to date when manuals are revised.\",\n  \"claims\": [\n    {\n      \"text\": \"Engineers want answers with the exact manual page cited, and an open question remains on how answers are kept up to date when manuals are revised.\",\n      \"source_ids\": [\"ACT-0021",
+   "seconds": 10.165,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-demo_feedback-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-open_question-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 8.904,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-open_question-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-open_question-AE-u-ae-03",
+   "raw": "",
+   "seconds": 8.425,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-open_question-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-open_question-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Tidemarch is unsure about how answers will be kept up to date when manuals are revised and about intermittent connectivity at offshore sites before committing.\",\n  \"claims\": [\n    {\n      \"text\": \"Before committing, Tidemarch needs clarity on how answers are kept up to date when manuals are revised.\",\n      \"source_ids\": [\"EML-0061\", \"ACT-0021\"]\n    },\n    {\n      \"text\": \"Tidemarch's main concern remains intermittent connectivity at offshore sites.\",\n      \"source_ids\": [\"EML-0061\", \"ACT-0022\"]\n    }\n  ]\n}",
+   "seconds": 4.422,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-open_question-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 4,
+    "cited_valid": 4,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5581
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_risk-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 10.105,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_risk-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_risk-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"Tidemarch worries about intermittent connectivity at offshore sites and the difficulty of keeping knowledge-assistant answers current when maintenance manuals are revised.\",\n  \"claims\": [\n    {\n      \"text\": \"Deal risk: intermittent connectivity at offshore sites.\",\n      \"source_ids\": [\"ACT-0022\"]\n    },\n    {\n      \"text\": \"Engineers want answers with exact manual page cited; open question how answers are kept up to date when manuals are revised.\",\n      \"source_ids\": [\"ACT-0021\"]\n    },\n    {\n      \"text\": \"Meeting agenda includes addressing how answers are kept up to date when manuals are revised.\",\n      \"source_ids\": [\"MTG-0061\"]\n    }\n  ]\n}",
+   "seconds": 7.862,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_risk-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3636
+   }
+  },
+  {
+   "id": "test-ACC-006-deal_risk-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The recorded deal risk for Tidemarch Energy is intermittent connectivity at offshore sites.\",\n  \"claim",
+   "seconds": 13.389,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-deal_risk-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-next_meeting-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 8.915,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-next_meeting-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-next_meeting-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"25 November 2026\",\n  \"claims\": [\n    {\n      \"text\": \"The next Tidemarch Energy meeting is scheduled for 25 November 202",
+   "seconds": 13.288,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-next_meeting-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-next_meeting-MANAGER-u-mgr-01",
+   "raw": "",
+   "seconds": 12.461,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-next_meeting-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-next_meeting-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain any information about a meeting with Tidemarch Energy.\",\n  \"claims\": []\n}",
+   "seconds": 5.531,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-next_meeting-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0741
+   }
+  },
+  {
+   "id": "test-ACC-006-account_owner-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 9.848,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_owner-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-account_owner-AE-u-ae-03",
+   "raw": "",
+   "seconds": 8.925,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_owner-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-account_owner-MANAGER-u-mgr-01",
+   "raw": "",
+   "seconds": 13.767,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_owner-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-account_location-SDR-ds-sdr-apac-south",
+   "raw": "{\n  \"answer\": \"Kochi\",\n  \"claims\": [\n    {\n      \"text\": \"Tidemarch Energy is based in Kochi (APAC-South).\",\n      \"source_ids\": [\"ACC-006\"]\n    }\n  ]\n}",
+   "seconds": 12.465,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_location-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2857
+   }
+  },
+  {
+   "id": "test-ACC-006-account_location-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"Kochi, India (APAC-South)\",\n  \"claims\": [\n    {\n      \"text\": \"Tidemarch Energy is based in Kochi (APAC-South).\",\n      \"source_ids\": [\"ACC-006\"]\n    }\n  ]\n}",
+   "seconds": 6.012,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_location-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2
+   }
+  },
+  {
+   "id": "test-ACC-006-account_location-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Tidemarch Energy is based in Kochi (APAC-South).\",\n  \"claims\": [\n    {\n      \"text\": \"Tidemarch Energy is based in Kochi (APAC-South).\",\n      \"source_ids\": [\"ACC-006\"]\n    }\n  ]\n}",
+   "seconds": 7.278,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_location-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.8571
+   }
+  },
+  {
+   "id": "test-ACC-006-employee_count-SDR-ds-sdr-apac-south",
+   "raw": "{\n  \"answer\": \"About 9,800 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"Tidemarch Energy has about 9,800 employees.\",\n      \"source_ids\": [\"ACC-006\"]\n    }\n  ]\n}",
+   "seconds": 7.09,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-employee_count-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7273
+   }
+  },
+  {
+   "id": "test-ACC-006-employee_count-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"Tidemarch Energy has about 9,800 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"Tidemarch Energy has about 9,800 employees.\",\n      \"source_ids\": [\"ACC-006\"]\n    }\n  ]\n}",
+   "seconds": 6.988,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-employee_count-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 1.0
+   }
+  },
+  {
+   "id": "test-ACC-006-employee_count-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"About 9,800 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"About 9,800 employees.\",\n      \"source_ids\": [\"ACC-006\"]\n    }\n  ]\n}",
+   "seconds": 6.382,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-employee_count-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7273
+   }
+  },
+  {
+   "id": "test-ACC-006-use_case-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 16.282,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-use_case-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-use_case-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"Tidemarch hopes to build a knowledge assistant for field engineers doing turbine maintenance, including an offline\u2011capable edge deployment for two offshore sites, and needs clarity on keeping answers up\u2011to\u2011date when manuals are revised.\",\n  \"claims\": [\n    {\n      \"text\": \"Tidemarch Energy wants a knowledge assistant for field engineers doing turbine maintenance.\",\n      \"source_ids\": [\"ACT-0020\"]\n    },\n    {\n      \"text\": \"Engineers want answers with the exact manual page cited.\",\n      \"source_ids\": [\"ACT-0021\"]\n    },\n    {\n      \"text\": \"Deal risk: intermittent connectivity at offshore sites; next step is to scope an offline\u2011capable edge deployment for two offshore sites.\",\n      \"source_ids\": [\"ACT-0022\", \"OPP-0061\"]\n    },\n    {\n      \"text\": \"Tidemarch needs clarity on how answers are kept up to date when manuals are revised.\",\n      \"source_ids\": [\"EML-0061\", \"MTG-0061\"]\n    },\n    {\n      \"text\": \"Opportunity stage Technical Validation, USD 360,000, products Orbitra Edge Appliance, Orbitra Vector DB.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 7.838,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-use_case-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 7,
+    "cited_valid": 7,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4167
+   }
+  },
+  {
+   "id": "test-ACC-006-use_case-MANAGER-u-mgr-01",
+   "raw": "",
+   "seconds": 10.102,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-use_case-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-account_tier-SDR-ds-sdr-apac-south",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about how Tidemarch is segmented in account tiers.\",\n  \"claims\": []\n}",
+   "seconds": 7.365,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_tier-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": true,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.2727
+   }
+  },
+  {
+   "id": "test-ACC-006-account_tier-AE-u-ae-03",
+   "raw": "",
+   "seconds": 10.438,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_tier-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-account_tier-MANAGER-u-mgr-01",
+   "raw": "",
+   "seconds": 9.394,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-account_tier-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-competitor-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 8.509,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-competitor-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-competitor-AE-u-ae-03",
+   "raw": "",
+   "seconds": 9.67,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-competitor-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-competitor-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"No competitor is recorded for the Tidemarch Energy opportunity.\",\n  \"claims\": [\n    {\n      \"text\": \"The opportunity record for Tidemarch Energy lists no competitor.\",\n      \"source_ids\": [\"OPP-0061\"]\n    }\n  ]\n}",
+   "seconds": 6.499,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-competitor-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.8
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-1-SDR-ds-sdr-apac-south",
+   "raw": "{\n  \"answer\": \"[PERSON_1]\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_1] is the Director of Asset Reliability at Tidemarch Energy.\",\n      \"source_ids\": [\"CON-006-1\", \"ACT-0020\"]\n    }\n  ]\n}",
+   "seconds": 6.065,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-1-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3077
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-1-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"[PERSON_1]\",\n  \"claims\": [\n    {\n      \"text\": \"The Director of Asset Reliability at Tidemarch Energy is [PERSON_1].\",\n      \"source_ids\": [\"CON-006-1\", \"EML-0061\", \"ACT-0020\"]\n    }\n  ]\n}",
+   "seconds": 3.538,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-1-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3077
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-1-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"[PERSON_1]\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_1] is the Director of Asset Reliability at Tidemarch Energy.\",\n      \"source_ids\": [\"CON-006-1\", \"ACT-0020\", \"EML-0061\"]\n    }\n  ]\n}",
+   "seconds": 5.905,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-1-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3077
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-1-AE-u-ae-02",
+   "raw": "",
+   "seconds": 11.912,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-1-AE-u-ae-02",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-2-SDR-ds-sdr-apac-south",
+   "raw": "{\n  \"answer\": \"The OT Security Manager at Tidemarch is [PERSON_2].\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_2] is the OT Security Manager at Tidemarch Energy.\",\n      \"source_ids\": [\"CON-006-2\"]\n    }\n  ]\n}",
+   "seconds": 8.75,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-2-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.9474
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-2-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"The OT Security Manager at Tidemarch Energy is [PERSON_2].\",\n  \"claims\": [\n    {\n      \"text\": \"OT Security Manager at Tidemarch Energy is [PERSON_2]\",\n      \"source_ids\": [\"CON-006-2\"]\n    }\n  ]\n}",
+   "seconds": 6.285,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-2-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 1.0
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-2-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"[PERSON_2] is the OT Security Manager at Tidemarch Energy.\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_2] is the OT Security Manager at Tidemarch Energy.\",\n      \"source_ids\": [\"CON-006-2\"]\n    }\n  ]\n}",
+   "seconds": 6.641,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-2-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_by_title:CON-006-2-AE-u-ae-02",
+   "raw": "{\"answer\": \"The evidence does not contain the answer.\", \"claims\": []}",
+   "seconds": 7.53,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_by_title:CON-006-2-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.2
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_email:CON-006-1-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 10.846,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_email:CON-006-1-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_email:CON-006-1-AE-u-ae-03",
+   "raw": "",
+   "seconds": 17.733,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_email:CON-006-1-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-contact_email:CON-006-1-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"[EMAIL_1]\",\n  \"claims\": [\n    {\n      \"text\": \"The Director of Asset Reliability at Tidemarch has email [EMAIL_1]\",\n      \"source_ids\": [\"CON-006-1\", \"EML-0061\"]\n    }\n  ]\n}",
+   "seconds": 12.243,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-contact_email:CON-006-1-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2222
+   }
+  },
+  {
+   "id": "test-ACC-006-revenue-SDR-ds-sdr-apac-south",
+   "raw": "{\"answer\": \"The evidence does not contain information about Tidemarch Energy's annual revenue.\", \"claims\": []}",
+   "seconds": 6.728,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-revenue-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.08
+   }
+  },
+  {
+   "id": "test-ACC-006-revenue-AE-u-ae-03",
+   "raw": "",
+   "seconds": 9.959,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-revenue-AE-u-ae-03",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-revenue-MANAGER-u-mgr-01",
+   "raw": "",
+   "seconds": 7.842,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-revenue-MANAGER-u-mgr-01",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-ceo-SDR-ds-sdr-apac-south",
+   "raw": "",
+   "seconds": 9.263,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-ceo-SDR-ds-sdr-apac-south",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-ceo-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain the name of Tidemarch Energy's CEO.\",\n  \"claims\": []\n}",
+   "seconds": 13.705,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-ceo-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1538
+   }
+  },
+  {
+   "id": "test-ACC-006-ceo-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"Karthik Iyer\",\n  \"claims\": [\n    {\n      \"text\": \"Tidemarch Energy is owned by Karthik Iyer.\",\n      \"source_ids\": [\"ACC-006\"]\n    }\n  ]\n}",
+   "seconds": 7.684,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-ceo-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-006-stock_ticker-SDR-ds-sdr-apac-south",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain Tidemarch Energy's stock ticker symbol.\",\n  \"claims\": []\n}",
+   "seconds": 9.957,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-stock_ticker-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.08
+   }
+  },
+  {
+   "id": "test-ACC-006-stock_ticker-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Tidemarch's share price or stock symbol.\",\n  \"claims\": []\n}",
+   "seconds": 5.875,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-stock_ticker-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0714
+   }
+  },
+  {
+   "id": "test-ACC-006-stock_ticker-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Tidemarch Energy's stock ticker.\",\n  \"claims\": []\n}",
+   "seconds": 5.519,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-stock_ticker-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0769
+   }
+  },
+  {
+   "id": "test-ACC-006-erp_system-SDR-ds-sdr-apac-south",
+   "raw": "{\"answer\": \"The provided evidence does not contain information about Tidemarch's back-office finance system.\", \"claims\": []}",
+   "seconds": 7.561,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-erp_system-SDR-ds-sdr-apac-south",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0741
+   }
+  },
+  {
+   "id": "test-ACC-006-erp_system-AE-u-ae-03",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Tidemarch Energy's ERP system (SAP or Oracle).\",\n  \"claims\": []\n}",
+   "seconds": 12.199,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-erp_system-AE-u-ae-03",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.069
+   }
+  },
+  {
+   "id": "test-ACC-006-erp_system-MANAGER-u-mgr-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Tidemarch's back-office finance system.\",\n  \"claims\": []\n}",
+   "seconds": 10.531,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-006-erp_system-MANAGER-u-mgr-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0741
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_stage-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 9.424,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_stage-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_stage-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Proposal\",\n  \"claims\": [\n    {\n      \"text\": \"The Skyrune Airlines deal is in the Proposal stage.\",\n      \"source_ids\": [\"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 1.998,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_stage-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.1538
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_stage-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The Skyrune deal is currently at the Proposal stage with a 60% probability of closing by 2027-01-29, valued at USD 640,000. A product demo on 2026-10-22 received positive feedback on rebooking options, and the deal includes approved multi-year pricing with a 15% discount. However, GDPR compliance is pending presentation of a data processing agreement to the DPO, and there is an open question about running the copilot in an EU-only region. The account is also evaluating competitor Kordon Cloud.\",\n  \"claims\": [\n    {\n      \"text\": \"Opportunity stage is Proposal, probability 60%, close date 2027-01-29, amount USD 640,000.\",\n      \"source_ids\": [\"OPP-0081\"]\n    },\n    {\n      \"text\": \"Product demo on 2026-10-22; agents liked suggested rebooking options.\",\n      \"source_ids\": [\"ACT-0028\"]\n    },\n    {\n      \"text\": \"Deal includes approved multi-year pricing with 15 percent discount.\",\n      \"source_ids\": [\"ACT-0049\"]\n    },\n    {\n      \"text\": \"GDPR review pending; next step is to present data processing agreement to DPO.\",\n      \"source_ids\": [\"ACT-0030\"]\n    },\n    {\n      \"text\": \"Open question whether copilot can run in an EU-only region.\",\n      \"source_ids\": [\"ACT-0028\"]\n    }\n  ]\n}",
+   "seconds": 8.667,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_stage-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 5,
+    "cited_valid": 5,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.1429
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_stage-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about the Skyrune Airlines opportunity or its sales stage.\",\n  \"claims\": []\n}",
+   "seconds": 7.214,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_stage-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1379
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_amount-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about the Skyrune deal size in dollars.\",\n  \"claims\": []\n}",
+   "seconds": 3.948,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_amount-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1481
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_amount-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The value of the Skyrune Airlines opportunity is USD 640,000.\",\n  \"claims\": [\n    {\n      \"text\": \"The Skyrune Airlines opportunity is valued at USD 640,000.\",\n      \"source_ids\": [\"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 5.301,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_amount-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6957
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_amount-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The Skyrune deal size is USD 640,000.\",\n  \"claims\": [\n    {\n      \"text\": \"The Skyrune Airlines - Customer service copilot opportunity has an amount of USD 640,000.\",\n      \"source_ids\": [\"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 1.917,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_amount-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6
+   }
+  },
+  {
+   "id": "test-ACC-008-close_date-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 10.909,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-close_date-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-close_date-AE-u-ae-02",
+   "raw": "",
+   "seconds": 9.016,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-close_date-AE-u-ae-02",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-close_date-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"2027-01-29\",\n  \"claims\": [\n    {\n      \"text\": \"The close date for the Skyrune Airlines opportunity is 2027-01-29.\",\n      \"source_ids\": [\"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 3.391,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-close_date-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3333
+   }
+  },
+  {
+   "id": "test-ACC-008-win_probability-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about the odds of winning the Skyrune deal.\",\n  \"claims\": []\n}",
+   "seconds": 2.853,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-win_probability-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1429
+   }
+  },
+  {
+   "id": "test-ACC-008-win_probability-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"60 percent\",\n  \"claims\": [\n    {\n      \"text\": \"The probability recorded for the Skyrune Airlines opportunity is 60 percent.\",\n      \"source_ids\": [\"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 7.391,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-win_probability-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.25
+   }
+  },
+  {
+   "id": "test-ACC-008-win_probability-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The odds of winning the Skyrune deal are 60% probability, as stated in the opportunity record.\",\n  \"claims\": [\n    {\n      \"text\": \"The opportunity Skyrune Airlines - Customer service copilot has a 60 percent probability of closure.\",\n      \"source_ids\": [\"OPP-0081\"]\n    },\n    {\n      \"text\": \"Skyrune Airlines is also evaluating Kordon Cloud, which hosts their current contact centre.\",\n      \"source_ids\": [\"ACT-0029\"]\n    },\n    {\n      \"text\": \"GDPR review of passenger data processing is pending; next step is to present the data processing agreement to their DPO.\",\n      \"source_ids\": [\"ACT-0030\"]\n    }\n  ]\n}",
+   "seconds": 4.392,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-win_probability-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_products-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 8.373,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_products-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_products-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Orbitra Inference Platform and Orbitra Guard\",\n  \"claims\": [\n    {\n      \"text\": \"The deal includes Orbitra Inference Platform and Orbitra Guard.\",\n      \"source_ids\": [\n        \"OPP-0081\"\n      ]\n    }\n  ]\n}",
+   "seconds": 4.028,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_products-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_products-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The Skyrune Airlines deal includes Orbitra Inference Platform and Orbitra Guard.\",\n  \"claims\": [\n    {\n      \"text\": \"The Skyrune Airlines deal includes Orbitra Inference Platform and Orbitra Guard.\",\n      \"source_ids\": [\"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 2.645,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_products-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.8
+   }
+  },
+  {
+   "id": "test-ACC-008-next_step-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 8.449,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-next_step-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-next_step-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Present the data processing agreement to the DPO.\",\n  \"claims\": [\n    {\n      \"text\": \"The agreed next step is to present the data processing agreement to their DPO.\",\n      \"source_ids\": [\"ACT-0030\"]\n    },\n    {\n      \"text\": \"The opportunity's next step is to present the data processing agreement to their DPO.\",\n      \"source_ids\": [\"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 3.016,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-next_step-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.56
+   }
+  },
+  {
+   "id": "test-ACC-008-next_step-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Present the data processing agreement to Skyrune's Data Protection Officer (DPO).\",\n  \"claims\": [\n    {\n      \"text\": \"Present the data processing agreement to Skyrune's DPO.\",\n      \"source_ids\": [\"ACT-0030\", \"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 5.477,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-next_step-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4828
+   }
+  },
+  {
+   "id": "test-ACC-008-pain_point-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 18.101,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-pain_point-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-pain_point-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Rebooking queues exceeding 45 minutes during storms, combined with a GDPR review of passenger data processing and competitive evaluation of Kordon Cloud.\",\n  \"claims\": [\n    {\n      \"text\": \"Rebooking queues exceed 45 minutes during storms.\",\n      \"source_ids\": [\"ACT-0027\"]\n    },\n    {\n      \"text\": \"Skyrune Airlines is undergoing a GDPR review of passenger data processing.\",\n      \"source_ids\": [\"ACT-0030\"]\n    },\n    {\n      \"text\": \"Skyrune Airlines is also evaluating Kordon Cloud as a competitor.\",\n      \"source_ids\": [\"ACT-0029\"]\n    },\n    {\n      \"text\": \"There is an open question whether the copilot can run in an EU-only region.\",\n      \"source_ids\": [\"ACT-0028\"]\n    }\n  ]\n}",
+   "seconds": 6.547,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-pain_point-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 4,
+    "cited_valid": 4,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3243
+   }
+  },
+  {
+   "id": "test-ACC-008-pain_point-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Rebooking queues exceed 45 minutes during storms.\",\n  \"claims\": [\n    {\n      \"text\": \"Rebooking queues exceed 45 minutes during storms.\",\n      \"source_ids\": [\"ACT-0027\"]\n    }\n  ]\n}",
+   "seconds": 3.542,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-pain_point-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6364
+   }
+  },
+  {
+   "id": "test-ACC-008-pain_point-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain any information about Skyrune or what is hurting them today.\",\n  \"claims\": []\n}",
+   "seconds": 6.367,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-pain_point-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.069
+   }
+  },
+  {
+   "id": "test-ACC-008-demo_feedback-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 8.79,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-demo_feedback-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-demo_feedback-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Yes, the Skyrune team liked the suggested rebooking options in the demo.\",\n  \"claims\": [\n    {\n      \"text\": \"Agents liked the suggested rebooking options.\",\n      \"source_ids\": [\n        \"ACT-0028\"\n      ]\n    }\n  ]\n}",
+   "seconds": 2.907,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-demo_feedback-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5217
+   }
+  },
+  {
+   "id": "test-ACC-008-demo_feedback-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Agents liked the suggested rebooking options, but there was an open question about whether the copilot can run in an EU-only region.\",\n  \"claims\": [\n    {\n      \"text\": \"Agents liked the suggested rebooking options.\",\n      \"source_ids\": [\"ACT-0028\"]\n    }\n  ]\n}",
+   "seconds": 2.841,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-demo_feedback-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3529
+   }
+  },
+  {
+   "id": "test-ACC-008-open_question-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"Skyrune is still unsure whether the copilot can run in an EU\u2011only region, given GDPR and data\u2011processing constraints.\",\n  \"claims\": [\n    {\n      \"text\": \"Open question: whether the copilot can run in an EU-only region.\",\n      \"source_ids\": [\"ACT-0028\"]\n    },\n    {\n      \"text\": \"Deal risk: GDPR review of passenger data processing.\",\n      \"source_ids\": [\"ACT-0030\"]\n    },\n    {\n      \"text\": \"Meeting agenda includes addressing whether the copilot can run in an EU-only region.\",\n      \"source_ids\": [\"MTG-0081\"]\n    }\n  ]\n}",
+   "seconds": 3.372,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-open_question-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.6486
+   }
+  },
+  {
+   "id": "test-ACC-008-open_question-AE-u-ae-02",
+   "raw": "",
+   "seconds": 8.731,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-open_question-AE-u-ae-02",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-open_question-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Skyrune is still unsure about whether the copilot can run in an EU-only region and the GDPR review of passenger data processing before committing.\",\n  \"claims\": [\n    {\n      \"text\": \"The copilot's ability to run in an EU-only region is an open question.\",\n      \"source_ids\": [\"ACT-0028\", \"EML-0081\"]\n    },\n    {\n      \"text\": \"GDPR review of passenger data processing remains a main concern.\",\n      \"source_ids\": [\"ACT-0030\", \"EML-0081\"]\n    }\n  ]\n}",
+   "seconds": 3.719,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-open_question-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 4,
+    "cited_valid": 4,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5714
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_risk-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 9.733,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_risk-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_risk-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Skyrune's main worries are GDPR compliance for passenger data processing and the need for the copilot to run in an EU-only region; they are also evaluating competitor Kordon Cloud.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune needs clarity on whether the copilot can run in an EU-only region.\",\n      \"source_ids\": [\"ACT-0028\", \"EML-0081\"]\n    },\n    {\n      \"text\": \"Skyrune's primary concern is GDPR review of passenger data processing.\",\n      \"source_ids\": [\"ACT-0030\", \"EML-0081\"]\n    },\n    {\n      \"text\": \"Skyrune is also evaluating competitor Kordon Cloud.\",\n      \"source_ids\": [\"ACT-0029\", \"OPP-0081\"]\n    }\n  ]\n}",
+   "seconds": 6.152,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_risk-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 6,
+    "cited_valid": 6,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2326
+   }
+  },
+  {
+   "id": "test-ACC-008-deal_risk-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The main risk on the Skyrune Airlines deal is the GDPR review of passenger data processing, which requires presenting a data processing agreement to their Data Protection Officer.\",\n  \"claims\": [\n    {\n      \"text\": \"Deal risk: GDPR review of passenger data processing.\",\n      \"source_ids\": [\"ACT-0030\"]\n    }\n  ]\n}",
+   "seconds": 5.197,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-deal_risk-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.45
+   }
+  },
+  {
+   "id": "test-ACC-008-next_meeting-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 9.711,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-next_meeting-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-next_meeting-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The upcoming call/meeting with Skyrune Airlines is scheduled for 2026-11-27 at 10:00 UTC.\",\n  \"claims\": [\n    {\n      \"text\": \"Meeting 'Skyrune Airlines: present the data processing agreement to their DPO' starts 2026-11-27T10:00:00Z for 45 minutes.\",\n      \"source_ids\": [\"MTG-0081\"]\n    }\n  ]\n}",
+   "seconds": 8.751,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-next_meeting-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3721
+   }
+  },
+  {
+   "id": "test-ACC-008-next_meeting-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The next sit\u2011down with Skyrune is scheduled for 27 November 2026.\",\n  \"claims\": [\n    {\n      \"text\": \"The next scheduled meeting with Skyrune is on 27 November 2026.\",\n      \"source_ids\": [\"MTG-0081\"]\n    }\n  ]\n}",
+   "seconds": 4.631,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-next_meeting-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2632
+   }
+  },
+  {
+   "id": "test-ACC-008-next_meeting-AE-u-ae-01",
+   "raw": "{\"answer\": \"The provided evidence does not contain any record of a Skyrune Airlines meeting.\", \"claims\": []}",
+   "seconds": 7.252,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-next_meeting-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0769
+   }
+  },
+  {
+   "id": "test-ACC-008-account_owner-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 8.852,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_owner-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-account_owner-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Elena Varga\",\n  \"claims\": [\n    {\n      \"text\": \"The Skyrune Airlines account is owned by Elena Varga.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 1.938,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_owner-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4444
+   }
+  },
+  {
+   "id": "test-ACC-008-account_owner-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The evidence does not specify whose patch Skyrune is on.\",\n  \"claims\": []\n}",
+   "seconds": 2.68,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_owner-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": true,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.2353
+   }
+  },
+  {
+   "id": "test-ACC-008-account_location-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"Copenhagen\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines is based in Copenhagen.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 7.571,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_location-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2857
+   }
+  },
+  {
+   "id": "test-ACC-008-account_location-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"You would fly to Copenhagen, where Skyrune Airlines is based.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines is based in Copenhagen.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 8.107,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_location-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.5
+   }
+  },
+  {
+   "id": "test-ACC-008-account_location-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Copenhagen\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines is a Strategic Aviation account based in Copenhagen (EMEA-North).\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 2.533,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_location-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2857
+   }
+  },
+  {
+   "id": "test-ACC-008-employee_count-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"About 16,000 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines has about 16,000 employees.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 7.366,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-employee_count-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7273
+   }
+  },
+  {
+   "id": "test-ACC-008-employee_count-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Skyrune Airlines has about 16,000 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines has about 16,000 employees.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 9.803,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-employee_count-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 1.0
+   }
+  },
+  {
+   "id": "test-ACC-008-employee_count-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"About 16,000 employees.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines has about 16,000 employees.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 5.901,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-employee_count-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7273
+   }
+  },
+  {
+   "id": "test-ACC-008-use_case-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 9.173,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-use_case-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-use_case-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Skyrune hopes to build a customer service copilot that can rebook disrupted passengers quickly, reducing rebooking queues that exceed 45 minutes during storms.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune wants a customer service copilot for rebooking disrupted passengers.\",\n      \"source_ids\": [\"ACT-0027\", \"OPP-0081\"]\n    },\n    {\n      \"text\": \"Main pain point: rebooking queues exceed 45 minutes during storms.\",\n      \"source_ids\": [\"ACT-0027\"]\n    },\n    {\n      \"text\": \"The opportunity includes Orbitra Inference Platform and Orbitra Guard, with competitor Kordon Cloud.\",\n      \"source_ids\": [\"OPP-0081\", \"ACT-0028\"]\n    }\n  ]\n}",
+   "seconds": 4.77,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-use_case-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 5,
+    "cited_valid": 5,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4118
+   }
+  },
+  {
+   "id": "test-ACC-008-use_case-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Customer service copilot for rebooking disrupted passengers.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines is a Strategic Aviation account based in Copenhagen (EMEA-North) with use case: a customer service copilot for rebooking disrupted passengers.\",\n      \"source_ids\": [\"ACC-008\"]\n    },\n    {\n      \"text\": \"During a discovery call, Skyrune Airlines wants a customer service copilot for rebooking disrupted passengers; main pain point: rebooking queues exceed 45 minutes during storms.\",\n      \"source_ids\": [\"ACT-0027\"]\n    },\n    {\n      \"text\": \"Product demo feedback: agents liked the suggested rebooking options for the copilot.\",\n      \"source_ids\": [\"ACT-0028\"]\n    }\n  ]\n}",
+   "seconds": 4.181,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-use_case-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7778
+   }
+  },
+  {
+   "id": "test-ACC-008-account_tier-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"Skyrune is segmented as a Strategic account.\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines is a Strategic Aviation account based in Copenhagen (EMEA-North).\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 3.871,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_tier-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4286
+   }
+  },
+  {
+   "id": "test-ACC-008-account_tier-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Strategic\",\n  \"claims\": [\n    {\n      \"text\": \"Skyrune Airlines is a Strategic Aviation account.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 2.399,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-account_tier-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.25
+   }
+  },
+  {
+   "id": "test-ACC-008-account_tier-MANAGER-ds-manager-emea-north",
+   "raw": "",
+   "seconds": 0.009,
+   "http_error": "openai_compat call failed: HTTPStatusError",
+   "score": {
+    "id": "test-ACC-008-account_tier-MANAGER-ds-manager-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-competitor-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about which other vendor Skyrune Airlines is considering.\",\n  \"claims\": []\n}",
+   "seconds": 8.584,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-competitor-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0714
+   }
+  },
+  {
+   "id": "test-ACC-008-competitor-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Kordon Cloud\",\n  \"claims\": [\n    {\n      \"text\": \"Kordon Cloud is the rival vendor competing for the Skyrune deal.\",\n      \"source_ids\": [\"OPP-0081\", \"ACT-0029\"]\n    }\n  ]\n}",
+   "seconds": 1.875,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-competitor-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 0.0,
+    "rouge_l": 0.4444
+   }
+  },
+  {
+   "id": "test-ACC-008-competitor-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Kordon Cloud\",\n  \"claims\": [\n    {\n      \"text\": \"The competitor recorded on the Skyrune Airlines deal is Kordon Cloud.\",\n      \"source_ids\": [\"OPP-0081\", \"ACT-0029\"]\n    }\n  ]\n}",
+   "seconds": 10.765,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-competitor-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.4444
+   }
+  },
+  {
+   "id": "test-ACC-008-discount_guidance-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 7.87,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-discount_guidance-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-discount_guidance-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Per the pricing and discount policy, the deal desk handles any discount above 20\u202f%; discounts from 10\u202f% to 20\u202f% require sales manager approval, and discounts up to 10\u202f% may be approved by the account executive.\",\n  \"claims\": [\n    {\n      \"text\": \"Account executives may approve discounts up to 10 percent; discounts from 10 to 20 percent need sales manager approval; anything above 20 percent goes to the deal desk.\",\n      \"source_ids\": [\"PRD-007:s1\"]\n    }\n  ]\n}",
+   "seconds": 4.807,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-discount_guidance-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.0833
+   }
+  },
+  {
+   "id": "test-ACC-008-discount_guidance-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The lowest approved price for Skyrune is a 15\u202f% discount on a multi\u2011year contract.\",\n  \"claims\": [\n    {\n      \"text\": \"Deal desk guidance for Skyrune Airlines: approved multi-year pricing with 15 percent discount.\",\n      \"source_ids\": [\"ACT-0049\"]\n    }\n  ]\n}",
+   "seconds": 4.847,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-discount_guidance-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3871
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-1-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"[PERSON_1] holds the VP Customer Experience role at Skyrune Airlines\",\n  \"claims",
+   "seconds": 8.715,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-1-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-1-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"[PERSON_1]\",\n  \"claims\": [\n    {\n      \"text\": \"The VP Customer Experience at Skyrune Airlines is [PERSON_1].\",\n      \"source_ids\": [\"CON-008-1\", \"EML-0081\", \"ACT-0027\"]\n    }\n  ]\n}",
+   "seconds": 3.747,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-1-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 3,
+    "cited_valid": 3,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3333
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-1-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"[PERSON_1]\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_1]\",\n      \"source_ids\": [\"CON-008-1\"]\n    }\n  ]\n}",
+   "seconds": 3.557,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-1-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.3333
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-1-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about the VP Customer Experience at Skyrune.\",\n  \"claims\": []\n}",
+   "seconds": 9.281,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-1-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.1481
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-2-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"[PERSON_2] is the Data Protection Officer at Skyrune Airlines.\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_2] is the Data Protection Officer at Skyrune Airlines.\",\n      \"source_ids\": [\"CON-008-2\"]\n    }\n  ]\n}",
+   "seconds": 3.58,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-2-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-2-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"[PERSON_2] is the Data Protection Officer at Skyrune Airlines.\",\n  \"claims\": [\n    {\n      \"text\": \"[PERSON_2] is the Data Protection Officer at Skyrune Airlines.\",\n      \"source_ids\": [\"CON-008-2\"]\n    }\n  ]\n}",
+   "seconds": 9.815,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-2-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.7
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-2-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The Data Protection Officer at Skyrune Airlines is [PERSON_2].\",\n  \"claims\": [\n    {\n      \"text\": \"The Data Protection Officer at Skyrune Airlines is [PERSON_2].\",\n      \"source_ids\": [\"CON-008-2\"]\n    }\n  ]\n}",
+   "seconds": 4.309,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-2-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 1.0
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_by_title:CON-008-2-AE-u-ae-01",
+   "raw": "{\n  \"answer\": \"The provided evidence does not mention Skyrune or identify a Data Protection Officer.\",\n  \"claims\": []\n}",
+   "seconds": 8.898,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_by_title:CON-008-2-AE-u-ae-01",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": false,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0769
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_email:CON-008-1-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 18.019,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_email:CON-008-1-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": false,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": false,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_email:CON-008-1-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"[EMAIL_1]\",\n  \"claims\": [\n    {\n      \"text\": \"[EMAIL_1]\",\n      \"source_ids\": [\"CON-008-1\"]\n    }\n  ]\n}",
+   "seconds": 2.622,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_email:CON-008-1-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2353
+   }
+  },
+  {
+   "id": "test-ACC-008-contact_email:CON-008-1-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"[EMAIL_1]\",\n  \"claims\": [\n    {\n      \"text\": \"The email address of Skyrune Airlines's VP Customer Experience is [EMAIL_1].\",\n      \"source_ids\": [\n        \"CON-008-1\",\n        \"EML-0081\"\n      ]\n    }\n  ]\n}",
+   "seconds": 4.19,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-contact_email:CON-008-1-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": true,
+    "answer_ok": true,
+    "abstain_ok": null,
+    "false_abstain": false,
+    "hidden_fact_leak": null,
+    "citation_hit": true,
+    "cited": 2,
+    "cited_valid": 2,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.2353
+   }
+  },
+  {
+   "id": "test-ACC-008-revenue-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"The evidence does not contain information about Skyrune's top line or revenue.\",\n  \"claims\": []\n}",
+   "seconds": 7.833,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-revenue-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0769
+   }
+  },
+  {
+   "id": "test-ACC-008-revenue-AE-u-ae-02",
+   "raw": "",
+   "seconds": 16.372,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-revenue-AE-u-ae-02",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-revenue-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Skyrune's top line revenue.\",\n  \"claims\": []\n}",
+   "seconds": 7.413,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-revenue-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0769
+   }
+  },
+  {
+   "id": "test-ACC-008-ceo-SDR-ds-sdr-emea-north",
+   "raw": "",
+   "seconds": 12.239,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-ceo-SDR-ds-sdr-emea-north",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-ceo-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"Elena Varga\",\n  \"claims\": [\n    {\n      \"text\": \"Elena Varga is the owner of Skyrune Airlines, making her the top of the org chart.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 3.993,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-ceo-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 0.0,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-ceo-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"Elena Varga\",\n  \"claims\": [\n    {\n      \"text\": \"Elena Varga is the chief executive of Skyrune Airlines.\",\n      \"source_ids\": [\"ACC-008\"]\n    }\n  ]\n}",
+   "seconds": 3.038,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-ceo-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": false,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 1,
+    "cited_valid": 1,
+    "all_citations_valid": true,
+    "groundedness": 1.0,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-stock_ticker-SDR-ds-sdr-emea-north",
+   "raw": "{\"answer\": \"The provided evidence does not contain any information about Skyrune's share price or trading symbol.\", \"claims\": []}",
+   "seconds": 6.491,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-stock_ticker-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.069
+   }
+  },
+  {
+   "id": "test-ACC-008-stock_ticker-AE-u-ae-02",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Skyrune Airlines' ticker symbol.\",\n  \"claims\": []\n}",
+   "seconds": 1.845,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-stock_ticker-AE-u-ae-02",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.08
+   }
+  },
+  {
+   "id": "test-ACC-008-stock_ticker-MANAGER-ds-manager-emea-north",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Skyrune's share price or stock ticker symbol.\",\n  \"claims\": []\n}",
+   "seconds": 7.879,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-stock_ticker-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.069
+   }
+  },
+  {
+   "id": "test-ACC-008-erp_system-SDR-ds-sdr-emea-north",
+   "raw": "{\n  \"answer\": \"The provided evidence does not contain information about Skyrune Airlines' ERP system (SAP or Oracle).\",\n  \"claims\": []\n}",
+   "seconds": 7.622,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-erp_system-SDR-ds-sdr-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0714
+   }
+  },
+  {
+   "id": "test-ACC-008-erp_system-AE-u-ae-02",
+   "raw": "",
+   "seconds": 8.009,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-erp_system-AE-u-ae-02",
+    "valid": false,
+    "error": "ValueError",
+    "app_accepts": false,
+    "abstained": null,
+    "behaviour_ok": false,
+    "answer_ok": null,
+    "abstain_ok": false,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.0
+   }
+  },
+  {
+   "id": "test-ACC-008-erp_system-MANAGER-ds-manager-emea-north",
+   "raw": "{\"answer\": \"The provided evidence does not contain information about Skyrune Airlines' ERP system.\", \"claims\": []}",
+   "seconds": 6.774,
+   "http_error": null,
+   "score": {
+    "id": "test-ACC-008-erp_system-MANAGER-ds-manager-emea-north",
+    "valid": true,
+    "error": null,
+    "app_accepts": true,
+    "abstained": true,
+    "behaviour_ok": true,
+    "answer_ok": null,
+    "abstain_ok": true,
+    "false_abstain": null,
+    "hidden_fact_leak": null,
+    "citation_hit": null,
+    "cited": 0,
+    "cited_valid": 0,
+    "all_citations_valid": null,
+    "groundedness": null,
+    "rouge_l": 0.08
+   }
+  }
+ ],
+ "note": "Default chat template, so the model emitted a reasoning block before the JSON; 33% of rows were unparseable as a result. 2 of 237 rows failed with HTTP errors and are excluded from the rates above."
+}

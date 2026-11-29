@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -12,6 +13,16 @@ def _env(name: str, default: str | None = None) -> str | None:
     return value if value not in (None, "") else default
 
 
+def _json_object(name: str) -> dict:
+    raw = _env(name)
+    if raw is None:
+        return {}
+    value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise ValueError(f"{name} must be a JSON object")
+    return value
+
+
 @dataclass(frozen=True)
 class Settings:
     data_dir: Path = BACKEND_DIR / "data"
@@ -22,6 +33,7 @@ class Settings:
     llm_api_key: str | None = None
     llm_json_mode: bool = False
     llm_timeout_s: float = 60.0
+    llm_extra_body: dict = field(default_factory=dict)
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-2.5-flash"
     embedder: str = "hash"
@@ -52,6 +64,7 @@ class Settings:
             llm_api_key=api_key,
             llm_json_mode=_env("LLM_JSON_MODE", "false").lower() == "true",
             llm_timeout_s=float(_env("LLM_TIMEOUT_S", "60")),
+            llm_extra_body=_json_object("LLM_EXTRA_BODY"),
             gemini_api_key=gemini_key,
             gemini_model=_env("GEMINI_MODEL", "gemini-2.5-flash"),
             embedder=_env("EMBEDDER", "hash"),
