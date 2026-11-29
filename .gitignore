@@ -10,6 +10,7 @@ backend/var/
 llm_finetune/.venv-smoke/
 llm_finetune/_smoke_out/
 llm_finetune/sales_llm_out/
+llm_finetune/ddp_scaling_out/
 llm_finetune/results/*.zip
 *.safetensors
 *.gguf
